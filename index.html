@@ -349,6 +349,63 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div class="jar" id="jar"><div class="lid"></div><div class="neck"></div><div class="body" id="jarBody"></div></div>
   <p class="jmsg" id="jmsg"></p><div class="badges" id="badges"></div>
   <div class="jacts"><button class="b-again" id="jShake">흔들기!</button><button class="b-ok" id="jClose">닫기</button></div></div></div>
+<style>
+/* ---- 태블릿 (갤럭시탭 A7: 가로 약 1333×800, 세로 약 800×1333 CSS px) ---- */
+@media (min-width:700px){
+ body{font-size:18px}
+ .app{max-width:1180px;padding:16px 28px 40px}
+ .top{margin:-16px -28px 18px;padding:12px 28px}
+ .top h1{font-size:34px}
+ .hero{min-height:270px;padding:30px 34px}
+ .hero .t{font-size:64px}
+ .hero .s{font-size:18px}
+ .hero .mas{width:160px;height:160px;right:48px;bottom:56px}
+ .hero .masTip{right:72px;bottom:28px;font-size:15px}
+ .hero .pb{right:260px;max-width:520px;left:34px;bottom:24px}
+ .tabs{margin:0 -28px 16px;padding:0 28px}
+ .tab{font-size:19px;height:60px;min-height:60px;padding:4px 18px}
+ .tab small{font-size:13px}
+ .pill{font-size:22px;padding:12px 16px}
+ .modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .mode>span{font-size:23px;padding:12px 4px}
+ .mode .go{font-size:16px;padding:5px 16px}
+ .grp{font-size:20px}
+ .grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
+ .slot b{font-size:28px}
+ .vset{max-width:760px;margin-left:auto;margin-right:auto}
+ #card,#quiz,#done,#mole,#write,#draw{max-width:760px;margin:0 auto}
+ .stg b{font-size:23px}
+ .chip{width:62px;height:62px;font-size:32px}
+ .flip{width:min(100%,calc((100dvh - 300px)/1.12));max-height:none}
+ .acts button{min-height:64px;font-size:23px}
+ .field{width:min(100%,calc(100dvh - 290px));margin:0 auto}
+ .mq{font-size:36px}
+ .qcard{max-height:calc(100dvh - 520px);aspect-ratio:auto;height:46vh}
+ .qopt{min-height:72px;font-size:26px}
+ .wacts button{min-height:60px;font-size:21px}
+ .sheet{max-width:640px}
+ .mopt svg{width:96px;height:96px}
+}
+@media (min-width:900px) and (orientation:landscape){
+ #card,#quiz,#write,#draw,#mole{max-width:1180px}
+ .wbox{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top pad" "msg pad" "note pad" "acts pad";column-gap:28px;align-content:start;align-items:start;padding:18px}
+ .wtop{grid-area:top;flex-wrap:wrap}.wtop .pic{width:110px;height:110px}.wtop .hun{font-size:40px}.wtop small{font-size:17px}
+ .pad{grid-area:pad;width:min(60vw,calc(100dvh - 300px))}
+ .wmsg{grid-area:msg;text-align:left;font-size:25px;margin-top:18px}
+ .wnote{grid-area:note;text-align:left;font-size:14px}
+ .wacts{grid-area:acts;grid-template-columns:1fr;margin-top:18px}
+ #card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"prog prog" "flip acts" "flip say";column-gap:28px;align-items:start}
+ #cprog{grid-area:prog}.flip{grid-area:flip;width:calc((100dvh - 200px)/1.12)}
+ #cacts{grid-area:acts;grid-template-columns:1fr;margin-top:0;align-self:center}#cSay{grid-area:say}
+ #qplay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "card q" "card opts";column-gap:28px;align-items:start}
+ .qhead{grid-area:head}.qcard{grid-area:card;height:calc(100dvh - 230px);max-height:none}
+ #qplay>p{grid-area:q;align-self:end;font-size:24px!important}
+ .qopts{grid-area:opts;grid-template-columns:1fr;margin-top:12px}
+ #mole{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;grid-template-areas:"stg stg" "top field" "tb field" "combo field";column-gap:28px;align-items:start}
+ #mole>.stg{grid-area:stg}.mtop{grid-area:top;flex-wrap:wrap}.tbar{grid-area:tb}#mcombo{grid-area:combo}
+ .field{grid-area:field;width:calc(100dvh - 220px)}
+}
+</style>
 <script>/**
  * Hanzi Writer v3.7.2 | https://chanind.github.io/hanzi-writer
  */
@@ -705,9 +762,9 @@ function mPop(){if(!MG.on)return;
     const h=free[Math.random()*free.length|0],cs=stageChars(S.stage),up=MG.holes.filter(x=>x.c);
     const hasT=up.some(x=>x.c===MG.target);let c=(!hasT&&Math.random()<.55)?MG.target:cs[Math.random()*cs.length|0];
     h.c=c;h.el.querySelector('b').textContent=c;h.el.classList.remove('hit','no');h.el.classList.add('up');
-    const el=Date.now()-MG.t0,stay=Math.max(1300,2200-el/40);
+    const el=Date.now()-MG.t0,stay=Math.max(2400,3400-el/40);
     h.to=setTimeout(()=>{h.el.classList.remove('up');setTimeout(()=>{h.c=null},170)},stay)}
-  const el=Date.now()-MG.t0;MG.spawn=setTimeout(mPop,Math.max(420,850-el/80))}
+  const el=Date.now()-MG.t0;MG.spawn=setTimeout(mPop,Math.max(1000,1500-el/60))}
 function mFx(h,txt,col){const d=document.createElement('div');d.className='fx';d.style.color=col;d.textContent=txt;h.el.appendChild(d);setTimeout(()=>d.remove(),700)}
 $('field').addEventListener('pointerdown',e=>{const el=e.target.closest('.hole');if(!el||!MG.on)return;const h=MG.holes[+el.dataset.i];if(!h.c||!el.classList.contains('up')||el.classList.contains('hit'))return;
   if(h.c===MG.target){MG.score++;MG.combo++;el.classList.add('hit');mFx(h,MG.combo>=3?`${MG.combo}콤보!`:'+1','#ff7a1a');clearTimeout(h.to);
@@ -724,8 +781,8 @@ function mCount(){let n=3;const show=()=>{$('mover').innerHTML=`<div class="cd">
 function mGo(){MG.on=true;MG.score=0;MG.combo=0;MG.t0=Date.now();mAsk();mPop();
   MG.tick=setInterval(()=>{const left=1-(Date.now()-MG.t0)/MG.dur;$('mtime').style.width=Math.max(0,left*100)+'%';$('mtime').style.background=left<.25?'#e0384a':left<.5?'#ffb627':'#46c25b';if(left<=0)mEnd()},100)}
 function mEnd(){mStop();const s=MG.score;S.moleBest=S.moleBest||{};const old=S.moleBest[S.stage]||0,nb=s>old;if(nb)S.moleBest[S.stage]=s;save();
-  const j=s>=8;if(j)addJelly();
-  $('mover').hidden=false;$('mover').innerHTML=`<h3>${s}마리 잡았어요!</h3><p>${nb&&old?'🎉 최고 기록 갱신!':''}${j?' 젤리 1개를 받았어요 🍬':' 8마리 이상 잡으면 젤리를 받아요'}</p><div class="acts" style="width:100%;max-width:320px"><button class="b-again" id="mHome">처음으로</button><button class="b-ok" id="mAgain">한 번 더!</button></div>`;
+  const j=s>=6;if(j)addJelly();
+  $('mover').hidden=false;$('mover').innerHTML=`<h3>${s}마리 잡았어요!</h3><p>${nb&&old?'🎉 최고 기록 갱신!':''}${j?' 젤리 1개를 받았어요 🍬':' 6마리 이상 잡으면 젤리를 받아요'}</p><div class="acts" style="width:100%;max-width:320px"><button class="b-again" id="mHome">처음으로</button><button class="b-ok" id="mAgain">한 번 더!</button></div>`;
   $('mAgain').addEventListener('click',mCount);$('mHome').addEventListener('click',()=>show('home'));say(j?'참 잘했어요':'다시 해 볼까요')}
 $('mSay').addEventListener('click',()=>{if(MG.target){const h=info(MG.target);say(`${h[1]} ${h[2]}`)}});
 function startMole(){show('mole');if(!MG.holes.length)mHoles();mReady()}
