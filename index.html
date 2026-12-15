@@ -128,7 +128,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div id="dogam"></div>
   <details class="vset"><summary>🔊 목소리 설정</summary>
     <p style="font-size:14px;color:var(--soft);margin:6px 0 10px">기기에 깔린 한국어 음성 중에서 골라요. ⭐가 가장 자연스러울 가능성이 높은 음성이에요.</p>
-    <div id="vlist"></div>
+    <p id="vcount" style="font-size:13px;color:var(--soft);margin:0 0 6px"></p><div id="vlist"></div>
     <div class="tools" style="margin-top:10px"><button class="tg" id="vtest">▶ 들어보기</button><button class="tg" id="vslow">천천히</button><button class="tg" id="vmute">소리 끄기</button></div>
     <p style="font-size:13px;color:var(--soft);margin:10px 0 0">아이폰은 설정 › 손쉬운 사용 › 읽기 및 말하기 › 음성 › 한국어에서 '향상된' 또는 '프리미엄' 음성을 내려받으면 훨씬 자연스러워져요. 내려받은 뒤 이 페이지를 새로 열어 주세요.</p>
   </details>
@@ -617,9 +617,14 @@ let VO=[];
 const rank=v=>{const n=v.name.toLowerCase();return (/premium|프리미엄/.test(n)?50:0)+(/enhanced|향상/.test(n)?40:0)+(/siri/.test(n)?30:0)+(/neural|natural|online/.test(n)?35:0)+(/google/.test(n)?20:0)+(v.localService===false?5:0)+(/yuna|유나|sora|sunhi/.test(n)?3:0)};
 function loadVoices(){try{VO=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));renderVoices()}catch(e){}}
 const pickVoice=()=>VO.find(v=>v.name===S.voice)||VO[0]||null;
-const say=t=>{try{if(S.mute)return;const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=pickVoice();if(v)u.voice=v;u.rate=RATE[S.rate||'mid'];u.pitch=1.1;s.speak(u)}catch(e){}};
+const say=t=>{try{if(S.mute)return;const s=window.speechSynthesis;if(!s)return;
+  if(!VO.length)loadVoices();
+  const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=RATE[S.rate||'mid'];u.pitch=1.1;u.volume=1;
+  try{s.resume()}catch(e){}
+  if(s.speaking||s.pending){s.cancel();setTimeout(()=>{try{s.speak(u)}catch(e){}},120)}else s.speak(u);
+  clearTimeout(say._k);say._k=setTimeout(()=>{try{s.resume()}catch(e){}},300)}catch(e){}};
 function renderVoices(){const box=$('vlist');if(!box)return;
-  box.innerHTML=VO.length?VO.map((v,i)=>`<button class="vbtn ${v===pickVoice()?'sel':''}" data-i="${i}">${v===VO[0]?'⭐ ':''}<span></span></button>`).join(''):'<p style="font-size:14px;color:var(--soft)">이 기기에서 한국어 음성을 찾지 못했어요.</p>';
+  $('vcount').textContent=VO.length?`이 기기에서 찾은 한국어 음성: ${VO.length}개`:'';box.innerHTML=VO.length?VO.map((v,i)=>`<button class="vbtn ${v===pickVoice()?'sel':''}" data-i="${i}">${v===VO[0]?'⭐ ':''}<span></span></button>`).join(''):'<p style="font-size:14px;color:var(--soft)">이 기기에서 한국어 음성을 찾지 못했어요. 기기 설정에서 한국어 읽어주기(TTS) 음성을 설치해 주세요.</p>';
   box.querySelectorAll('.vbtn span').forEach((s,i)=>s.textContent=VO[i].name);
   $('vmute').classList.toggle('on',!!S.mute);$('vslow').classList.toggle('on',S.rate==='slow')}
 
