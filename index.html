@@ -179,6 +179,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div class="tabs" id="tabs" role="tablist" aria-label="단계 고르기"></div>
   <div class="pill" id="mpill"></div>
   <div class="modes">
+    <button class="mode wide" id="goCatch"><span>한자 친구<br>채집 탐험</span><div class="art" style="background:linear-gradient(#bfe9ff 0 55%,#7ed957 55%)"><svg viewBox="0 0 220 120" aria-hidden="true"><ellipse cx="60" cy="104" rx="46" ry="12" fill="#3c9a2d"/><path d="M20 104 q8 -30 20 -6 q6 -30 18 -4 q8 -28 18 0 q8 -24 18 4 q4 -20 12 6Z" fill="#4cb93a" stroke="#3b2a20" stroke-width="3"/><g transform="translate(118 18) scale(.62)"><path d="M80 30 C120 30 140 60 140 100 C140 140 115 160 80 160 C45 160 20 140 20 100 C20 60 40 30 80 30Z" fill="#7ed957" stroke="#3b2a20" stroke-width="6"/><path d="M80 30 Q70 6 92 4 Q96 22 80 30Z" fill="#46c25b" stroke="#3b2a20" stroke-width="5"/><circle cx="62" cy="88" r="9" fill="#fff" stroke="#3b2a20" stroke-width="3"/><circle cx="98" cy="88" r="9" fill="#fff" stroke="#3b2a20" stroke-width="3"/><circle cx="64" cy="90" r="4.5" fill="#3b2a20"/><circle cx="100" cy="90" r="4.5" fill="#3b2a20"/><ellipse cx="80" cy="130" rx="26" ry="20" fill="#fff" stroke="#3b2a20" stroke-width="3"/><text x="80" y="143" font-size="34" text-anchor="middle" font-family="serif" font-weight="700" fill="#3b2a20">木</text></g><circle cx="196" cy="88" r="16" fill="#7fe0d0" stroke="#3b2a20" stroke-width="4"/><path d="M181 84 h30" stroke="#ffd23f" stroke-width="5"/><circle cx="191" cy="81" r="4" fill="#fff" opacity=".8"/></svg><i class="go" id="catchTix">탐험하기 ▸</i></div></button>
     <button class="mode" id="goCard"><span>변신 카드</span><div class="art" style="background:#ffd23f"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="10" y="14" width="56" height="76" rx="10" fill="#fff" stroke="#3b2a20" stroke-width="4" transform="rotate(-10 38 52)"/><g transform="rotate(-10 38 52)"><path d="M18 70 L34 40 L46 70Z" fill="#3fa34d"/><path d="M30 70 L44 30 L58 70Z" fill="#5fb37a"/></g><rect x="52" y="12" width="56" height="76" rx="10" fill="#e0384a" stroke="#3b2a20" stroke-width="4"/><text x="80" y="66" font-size="40" text-anchor="middle" fill="#fff" font-family="serif" font-weight="700">山</text></svg><i class="go">시작하기 ▸</i></div></button>
     <button class="mode" id="goWrite"><span>획순 따라쓰기</span><div class="art" style="background:#3fc9a6"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="16" y="8" width="88" height="88" rx="12" fill="#fff" stroke="#3b2a20" stroke-width="4"/><path d="M60 12V92M20 52H100" stroke="#f0c6cd" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M34 40 H86" stroke="#ead7bd" stroke-width="9" stroke-linecap="round"/><path d="M34 64 H86" stroke="#ead7bd" stroke-width="9" stroke-linecap="round"/><path d="M34 40 H70" stroke="#e0384a" stroke-width="9" stroke-linecap="round"/><circle cx="74" cy="40" r="9" fill="#ffd23f" stroke="#3b2a20" stroke-width="3"/></svg><i class="go">시작하기 ▸</i></div></button>
     <button class="mode" id="goQuiz"><span>골라 맞히기</span><div class="art" style="background:#9b7bf0"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="34" y="6" width="52" height="46" rx="10" fill="#fff" stroke="#3b2a20" stroke-width="4"/><text x="60" y="42" font-size="32" text-anchor="middle" fill="#e0384a" font-family="serif" font-weight="700">水</text><rect x="8" y="60" width="50" height="20" rx="8" fill="#fff" stroke="#3b2a20" stroke-width="3"/><rect x="62" y="60" width="50" height="20" rx="8" fill="#46c25b" stroke="#3b2a20" stroke-width="3"/><rect x="8" y="84" width="50" height="20" rx="8" fill="#fff" stroke="#3b2a20" stroke-width="3"/><rect x="62" y="84" width="50" height="20" rx="8" fill="#fff" stroke="#3b2a20" stroke-width="3"/><path d="M80 70 l5 5 l9 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg><i class="go">시작하기 ▸</i></div></button>
@@ -217,8 +218,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
       </div>
       <p style="font-size:14px;color:var(--soft);margin:6px 0 10px">캐릭터와 목소리 설정은 그대로 남아요. 지운 기록은 되돌릴 수 없어요.</p>
       <div class="pbtns">
-        <button class="pb2" data-r="stage"><b id="pStageName">현재 단계 도감 초기화</b><small>이 단계 10자의 ⭐🎯✏️ 표시와 두더지 기록</small></button>
-        <button class="pb2" data-r="dogam"><b>도감 전체 초기화</b><small>100자 모두의 ⭐🎯✏️ 표시, 그린 그림, 두더지 기록</small></button>
+        <button class="pb2" data-r="stage"><b id="pStageName">현재 단계 도감 초기화</b><small>이 단계 10자의 채집한 친구, ⭐🎯✏️ 표시, 두더지 기록</small></button>
+        <button class="pb2" data-r="dogam"><b>도감 전체 초기화</b><small>채집한 친구 100마리, ⭐🎯✏️ 표시, 두더지 기록</small></button>
         <button class="pb2" data-r="jelly"><b>젤리 초기화</b><small>모은 젤리를 0개로</small></button>
         <button class="pb2 danger" data-r="all"><b>모두 처음부터</b><small>도감, 젤리, 이어하기 기록을 모두 지워요</small></button>
       </div>
@@ -333,6 +334,77 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   </div>
 </section>
 
+<!-- CATCH VIEW -->
+<style>
+#catch{position:relative}
+.cmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hab{position:relative;overflow:hidden;min-height:150px;border:4px solid var(--k);box-shadow:0 5px 0 var(--k);border-radius:24px;padding:12px 14px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.hab .g7{position:absolute;top:10px;left:10px;background:#ffe14a;color:var(--k);font-family:Jua;font-size:13px;padding:2px 10px;border-radius:99px;border:2px solid var(--k)}.hab .g7.g8{background:#fff}
+.hab b{position:relative;font-family:"Black Han Sans",Jua;font-weight:400;font-size:26px;text-shadow:0 2px 0 #0006}
+.hab small{position:relative;font-family:Jua;font-size:15px;text-shadow:0 1px 0 #0006}
+.hab svg.deco{position:absolute;inset:0;width:100%;height:100%}
+.hab:active{transform:translateY(3px);box-shadow:0 2px 0 var(--k)}
+.ctop{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ctop .tix{font-family:Jua;font-size:17px;background:#fff3c4;border:2px solid #f5b700;color:#8a4b00;border-radius:99px;padding:4px 14px}
+.ctop .sp{flex:1}
+.ctop button{min-height:46px;font-size:17px}
+.scene{position:relative;height:min(62vh,560px);border:5px solid var(--k);border-radius:28px;overflow:hidden;box-shadow:0 7px 0 var(--k);touch-action:manipulation}
+.scene svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.bush{position:absolute;width:28%;aspect-ratio:1.5;padding:0;background:none;min-height:0;border-radius:0}
+.bush svg{width:100%;height:100%}
+.bush.rustle{animation:rus .5s ease-in-out infinite}
+@keyframes rus{25%{transform:rotate(-5deg) translateY(-2px)}75%{transform:rotate(5deg)}}
+.sTip{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:var(--k);font-family:Jua;font-size:18px;padding:6px 16px;border-radius:99px;border:3px solid var(--k);white-space:nowrap}
+.enc{position:absolute;inset:0;background:#0006;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px;animation:fade .3s}
+.enc .mon{width:min(46%,240px);aspect-ratio:160/170;position:relative;animation:popup .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes popup{from{transform:translateY(60%) scale(.4);opacity:0}}
+.enc .mon svg{width:100%;height:100%}
+.enc .mon.caught{transition:transform .45s ease-in,opacity .45s;transform:scale(.05) translateY(200px);opacity:0}
+.enc .mon.flee{transition:transform .6s ease-in,opacity .6s;transform:translateX(140%) rotate(20deg);opacity:0}
+.bubble{background:#fff;color:var(--k);border:3px solid var(--k);border-radius:18px;padding:8px 14px;font-family:Jua;font-size:19px;margin:8px 0;text-align:center}
+.copts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:560px}
+.copts button{min-height:60px;font-size:20px;background:#fff;color:var(--k);border:3px solid var(--k);box-shadow:0 4px 0 var(--k)}
+.copts button.right{background:#dff7e3}.copts button.wrong{background:#ffe1e4;animation:shake .35s}
+.orb{position:absolute;left:50%;bottom:16px;width:54px;height:54px;margin-left:-27px;pointer-events:none;z-index:4;opacity:0}.orb.throw,.orb.wob,.orb.bounce{opacity:1}
+.orb svg{width:100%;height:100%}
+.orb.throw{animation:throw .7s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes throw{0%{transform:translate(0,0) scale(1) rotate(0)}60%{transform:translate(0,-46vh) scale(.8) rotate(540deg)}100%{transform:translate(0,-30vh) scale(.9) rotate(720deg)}}
+.orb.wob{transform:translate(0,-30vh) scale(.9);animation:wob 1.8s ease-in-out}
+@keyframes wob{0%,100%{transform:translate(0,-30vh) scale(.9) rotate(0)}15%{transform:translate(0,-30vh) scale(.9) rotate(-25deg)}30%{transform:translate(0,-30vh) scale(.9) rotate(20deg)}45%{transform:translate(0,-30vh) scale(.9) rotate(0)}60%{transform:translate(0,-30vh) scale(.9) rotate(-18deg)}75%{transform:translate(0,-30vh) scale(.9) rotate(12deg)}}
+.orb.bounce{animation:bnc .8s ease-out forwards}
+@keyframes bnc{0%{transform:translate(0,-30vh) scale(.9)}100%{transform:translate(-120px,0) scale(.9) rotate(-200deg);opacity:0}}
+.got{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff8ecf2;animation:pop .5s cubic-bezier(.3,1.6,.5,1);padding:14px;text-align:center}
+.got h3{font-family:"Black Han Sans",Jua;font-weight:400;font-size:32px;margin:0;color:#ff7a1a}
+.got .mon{width:170px;aspect-ratio:160/170}.got .mon svg{width:100%;height:100%}
+.got p{margin:0;font-family:Jua;font-size:18px;color:var(--soft)}
+.burst{position:absolute;inset:-20%;background:repeating-conic-gradient(#ffd23f33 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 8s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.bk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;background:var(--card);border:3px solid var(--line);border-radius:18px;min-height:0;color:var(--ink)}
+.bk .mon{width:76px;aspect-ratio:160/170}.bk .mon svg{width:100%;height:100%}
+.bk b{font-family:Jua;font-size:15px}.bk small{font-size:12px;color:var(--soft);font-family:Jua}
+.bk.no .mon{filter:brightness(0) opacity(.25)}
+.bk.yes{border-color:#46c25b}
+.bhead{font-family:"Black Han Sans",Jua;font-size:20px;margin:14px 0 8px;display:flex;justify-content:space-between}.bhead span{font-family:Jua;font-size:15px;color:var(--soft)}
+@media(min-width:700px){.cmap{grid-template-columns:repeat(4,minmax(0,1fr))}.hab{min-height:200px}#catch{max-width:1180px!important}}
+</style>
+<section id="catch" hidden>
+  <div id="cMap">
+    <div class="ctop"><span class="tix" id="cTix"></span><span class="sp"></span><button class="b-ok" id="cBook">📘 친구 도감</button></div>
+    <div class="cmap" id="cmap"></div>
+    <p style="font-size:14px;color:var(--soft);margin-top:12px">탐험 티켓은 매일 5장씩 생기고, 오늘의 공부를 다 하면 3장을 더 받아요. 처음 잡은 친구마다 젤리 1개! ✨ 7급Ⅱ 친구는 바닷가·우리 집·길거리에 살아요.</p>
+  </div>
+  <div id="cField" hidden>
+    <div class="ctop"><button class="b-again" id="cBack">← 지도</button><b class="jua" id="cHabName" style="font-size:22px"></b><span class="sp"></span><span class="tix" id="cTix2"></span></div>
+    <div class="scene" id="scene"></div>
+  </div>
+  <div id="cBookV" hidden>
+    <div class="ctop"><button class="b-again" id="cBookBack">← 지도</button><b class="jua" style="font-size:22px">친구 도감</b><span class="sp"></span><span class="tix" id="cBookCnt"></span></div>
+    <div id="bookList"></div>
+  </div>
+</section>
+<div class="ov" id="monOv" hidden><div class="sheet" role="dialog" aria-label="친구 카드" style="text-align:center"><div id="monCard"></div><div class="jacts"><button class="b-again" id="monSay">🔊 듣기</button><button class="b-ok" id="monClose">닫기</button></div></div></div>
+
 <!-- DOGAM VIEW -->
 <style>
 .gtabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
@@ -341,12 +413,12 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .gtab small{display:block;font-family:Jua;font-size:14px;color:var(--soft);margin:2px 0 6px}
 .gtab .gb{display:block;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.gtab .gb i{display:block;height:100%;background:#ffb627}
 .gtab.on{background:#fff3c4;border-color:var(--k);box-shadow:0 4px 0 var(--k);color:var(--k)}
-.slot.got{cursor:pointer}
+.slot.got{cursor:pointer}.dgTop{display:flex;justify-content:flex-end;margin:-4px 0 4px}.dgTop button{min-height:48px;font-size:17px}.bk .st{font-size:11px;min-height:14px}.bk.no b{color:var(--soft)}
 </style>
 <section id="dg" hidden>
   <div class="gtabs" id="gtabs"></div>
   <div id="dogam"></div>
-  <p style="font-size:13px;color:var(--soft);margin-top:12px">⭐ 카드로 봤어요 · 🎯 맞혔어요 · ✏️ 따라 썼어요 — 따라 쓰면 칸이 노랗게 채워지고, 채워진 칸을 누르면 읽어 줘요.</p>
+  <p style="font-size:13px;color:var(--soft);margin-top:12px">한자 친구 채집에서 잡은 친구가 도감에 모여요. 잡은 친구를 누르면 카드가 열려요. ⭐ 카드로 봤어요 · 🎯 맞혔어요 · ✏️ 따라 썼어요</p>
 </section>
 
 <!-- QUIZ MODE -->
@@ -733,19 +805,19 @@ function renderVoices(){const box=$('vlist');if(!box)return;
   box.querySelectorAll('.vbtn span').forEach((s,i)=>s.textContent=VO[i].name);
   $('vmute').classList.toggle('on',!!S.mute);$('vslow').classList.toggle('on',S.rate==='slow')}
 
-const views=['home','card','write','draw','quiz','mole','dg','done'];
-const TT={home:'한자<em>놀이터</em>',card:'변신 <em>카드</em>',write:'획순 <em>따라쓰기</em>',draw:'내가 그린 <em>한자</em>',quiz:'골라 <em>맞히기</em>',dg:'나의 한자 <em>도감</em>',mole:'두더지 <em>잡기</em>',done:'잘했어요<em>!</em>'};
+const views=['home','card','write','draw','quiz','mole','dg','catch','done'];
+const TT={home:'한자<em>놀이터</em>',card:'변신 <em>카드</em>',write:'획순 <em>따라쓰기</em>',draw:'내가 그린 <em>한자</em>',quiz:'골라 <em>맞히기</em>',dg:'나의 한자 <em>도감</em>',catch:'한자 친구 <em>채집</em>',mole:'두더지 <em>잡기</em>',done:'잘했어요<em>!</em>'};
 const show=v=>{views.forEach(x=>$(x).hidden=x!==v);$('back').hidden=v==='home';$('ttl').innerHTML=TT[v];window.scrollTo(0,0);if(v==='home')renderHome()};
 
 /* ---------- 홈 ---------- */
-function renderHome(){if(typeof renderResume==='function')renderResume();if(typeof renderToday==='function')renderToday();
+function renderHome(){if(typeof renderResume==='function')renderResume();if(typeof renderCatchTile==='function')renderCatchTile();if(typeof renderToday==='function')renderToday();
   $('jn').textContent=S.jelly;
   const n=H.filter(h=>S.write[h[0]]).length;
-  $('pbar').style.width=(n/H.length*100)+'%';$('ptxt').textContent=`모은 한자 ${n} / ${H.length}`;
+  $('pbar').style.width=(n/H.length*100)+'%';$('ptxt').textContent=`따라 쓴 한자 ${n} / ${H.length}`;
   $('tabs').innerHTML=STG.map((s,i)=>{const got=stageChars(i).filter(c=>S.write[c]).length;return `<button class="tab ${i===S.stage?'sel':''}" data-s="${i}" role="tab" aria-selected="${i===S.stage}">${i+1}단계 ${s[0]}<small>${GR(i)} · ${got} / 10</small></button>`}).join('');
   $('mpill').innerHTML=`${S.stage+1}단계 <b>「${STG[S.stage][0]}」</b> 한자 놀이`;
-  const gc=g=>H.filter(h=>(g==='8'?h[4]<5:h[4]>=5)&&S.write[h[0]]).length;
-  $('dgSum').innerHTML=`<span>8급 ${gc('8')} / 50</span><span>7급Ⅱ ${gc('7')} / 50</span>`;
+  const gc=g=>H.filter(h=>(g==='8'?h[4]<5:h[4]>=5)&&S.caught&&S.caught[h[0]]).length;
+  $('dgSum').innerHTML=`<span>8급 친구 ${gc('8')} / 50</span><span>7급Ⅱ 친구 ${gc('7')} / 50</span>`;
   if(!$('dg').hidden)renderDogam();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.stage=+b.dataset.s;save();renderHome()});
@@ -960,7 +1032,7 @@ $('today').addEventListener('click',e=>{const b=e.target.closest('.task');if(!b)
   else startQuiz(d.review)});
 function prevSch(dateStr){const d=new Date(dateStr+'T00:00:00');for(let i=1;i<=14;i++){const x=new Date(d);x.setDate(d.getDate()-i);if(isSch(x))return ymd(x)}return null}
 function checkDaily(){const {d,card,write,review}=dState();if(!(card&&write&&review)||d.rewarded)return;
-  d.rewarded=true;S.jelly+=2;S.earned=(S.earned||0)+2;const ps=prevSch(d.date);S.streak.count=(S.streak.last&&(S.streak.last===ps||S.streak.last===d.date))?S.streak.count+(S.streak.last===d.date?0:1):1;S.streak.last=d.date;
+  d.rewarded=true;if(typeof tixToday==='function'){tixToday();S.tix.bonus+=3}S.jelly+=2;S.earned=(S.earned||0)+2;const ps=prevSch(d.date);S.streak.count=(S.streak.last&&(S.streak.last===ps||S.streak.last===d.date))?S.streak.count+(S.streak.last===d.date?0:1):1;S.streak.last=d.date;
   if(!S.hist.includes(d.date))S.hist.push(d.date);S.hist=S.hist.slice(-120);save();$('jn').textContent=S.jelly;
   $('dayMas').innerHTML=dressSvg(S.mascot);$('dayMsg').textContent=`보너스 젤리 2개! 🔥 ${S.streak.count}번 연속 공부했어요`;$('daySub').textContent=`오늘 배운 한자: ${d.chars.join(' ')}`;$('dayOv').hidden=false;say('오늘 공부 끝! 정말 잘했어요');renderHome()}
 $('dayClose').addEventListener('click',()=>$('dayOv').hidden=true);
@@ -981,14 +1053,99 @@ renderPlan();
 
 /* ---------- 도감 페이지 ---------- */
 function renderDogam(){const g=S.dgGrade||'8';
-  const gc=x=>H.filter(h=>(x==='8'?h[4]<5:h[4]>=5)&&S.write[h[0]]).length;
-  $('gtabs').innerHTML=[['8','8급','8급 한자 50자'],['7','7급Ⅱ','7급Ⅱ 신출 50자']].map(([k,l,s])=>{const n=gc(k);return `<button class="gtab ${g===k?'on':''}" data-g="${k}"><b>${l}</b><small>${s} · ${n} / 50 모음</small><span class="gb"><i style="width:${n*2}%"></i></span></button>`}).join('');
+  const gc=x=>H.filter(h=>(x==='8'?h[4]<5:h[4]>=5)&&S.caught[h[0]]).length;
+  $('gtabs').innerHTML=[['8','8급','8급 친구 50'],['7','✨ 7급Ⅱ','7급Ⅱ 친구 50']].map(([k,l,s])=>{const n=gc(k);return `<button class="gtab ${g===k?'on':''}" data-g="${k}"><b>${l}</b><small>${s} · ${n} / 50 채집</small><span class="gb"><i style="width:${n*2}%"></i></span></button>`}).join('');
   const idx=g==='8'?[0,1,2,3,4]:[5,6,7,8,9];
-  $('dogam').innerHTML=idx.map(i=>{const s=STG[i],cs=stageChars(i),got=cs.filter(c=>S.write[c]).length;
-    return `<div class="grp">${i+1}단계 ${s[0]}<span>${got} / 10</span></div><div class="grid">${cs.map(c=>{const gg=S.write[c],d=okImg(DR[c]);return `<div class="slot ${gg?'got':''}" ${gg?`data-c="${c}" role="button" tabindex="0"`:''}>${gg||d?pic(c):''}<b class="hz">${gg||d?c:'?'}</b><span class="st">${S.card[c]?'⭐':''}${S.quiz&&S.quiz[c]?'🎯':''}${gg?'✏️':''}${d?'🖍️':''}</span></div>`}).join('')}</div>`}).join('')}
+  $('dogam').innerHTML=`<div class="dgTop"><button class="b-ok" id="dgGo">🌿 친구 채집하러 가기</button></div>`+idx.map(i=>{const s=STG[i],cs=stageChars(i),got=cs.filter(c=>S.caught[c]).length;
+    return `<div class="grp">${i+1}단계 ${s[0]}<span>${got} / 10</span></div><div class="book">${cs.map(c=>{const y=S.caught[c],h=info(c);return `<button class="bk ${y?'yes':'no'}" data-c="${c}"><div class="mon">${monSvg(c)}</div><b>${y?monName(c):'???'}</b><small>${y?`<span class="hz">${c}</span> ${h[1]} ${h[2]}`:HABS.find(x=>x[0]===HAB_OF[c])[1]+'에 살아요'}</small><span class="st">${S.card[c]?'⭐':''}${S.quiz&&S.quiz[c]?'🎯':''}${S.write[c]?'✏️':''}</span></button>`}).join('')}</div>`}).join('');
+  $('dgGo').addEventListener('click',startCatch)}
 $('goDogam').addEventListener('click',()=>{show('dg');renderDogam()});
 $('gtabs').addEventListener('click',e=>{const b=e.target.closest('.gtab');if(!b)return;S.dgGrade=b.dataset.g;save();renderDogam()});
-$('dogam').addEventListener('click',e=>{const s=e.target.closest('.slot[data-c]');if(!s)return;const h=info(s.dataset.c);say(`${h[1]} ${h[2]}`);s.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350})});
+$('dogam').addEventListener('click',e=>{const b=e.target.closest('.bk');if(!b)return;const c=b.dataset.c;if(S.caught[c])openMon(c);else{const hb=HABS.find(x=>x[0]===HAB_OF[c])[1];toast(`아직 못 만났어요! ${hb}에 가 보세요`);say(`${hb}에 가 보세요`);b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300})}});
+
+/* ---------- 한자 친구 채집 (8급) ---------- */
+const HABS=[
+ ['forest','숲','木山土生金白靑火小大長寸','#4cb93a'],
+ ['sky','하늘','日月東西南北中年萬水','#2b8fe0'],
+ ['town','마을','人女母父兄弟王民先外門室學校敎國韓軍','#ff8a5b'],
+ ['cave','숫자 동굴','一二三四五六七八九十','#7a5cd6'],
+ ['sea','바닷가','江海空氣電時午每世間','#1d8fd6'],
+ ['home','우리 집','家食事物工農市場不安手足力男子孝姓名自立','#e8a317'],
+ ['street','길거리','上下左右前後內方直正話記答道動活車漢全平','#22a88c']];
+const HAB7=['sea','home','street'];
+const HAB_OF={};HABS.forEach(h=>[...h[2]].forEach(c=>HAB_OF[c]=h[0]));
+const NICK={'一':'하나','二':'둘','三':'셋','四':'넷','五':'다섯','六':'여섯','七':'일곱','八':'여덟','九':'아홉','十':'열','日':'해','月':'달','山':'산','水':'물','火':'불','木':'나무','金':'금','土':'흙','白':'하양','靑':'파랑','人':'사람','女':'여자','母':'엄마','父':'아빠','兄':'형아','弟':'동생','王':'임금','民':'백성','生':'새싹','先':'먼저','東':'동쪽','西':'서쪽','南':'남쪽','北':'북쪽','中':'가운데','大':'큰','小':'작은','長':'길쭉','寸':'마디','外':'바깥','學':'배움','校':'학교','敎':'선생','室':'방','門':'문','國':'나라','韓':'한국','軍':'군인','年':'새해','萬':'만',
+'上':'위','下':'아래','左':'왼쪽','右':'오른쪽','前':'앞','後':'뒤','內':'안','方':'네모','直':'곧은','正':'바른','手':'손','足':'발','力':'힘','男':'남자','子':'아기','孝':'효도','姓':'성씨','名':'이름','自':'스스로','立':'우뚝','家':'우리집','食':'밥','事':'일','物':'물건','工':'뚝딱','農':'농부','市':'시장','場':'마당','不':'아니','安':'편안','江':'강','海':'바다','空':'하늘','氣':'바람','電':'번개','時':'시계','午':'한낮','每':'매일','世':'세상','間':'사이','話':'수다','記':'기록','答':'대답','道':'길','動':'데굴','活':'팔딱','車':'수레','漢':'한자','全':'모두','平':'평평'};
+const monName=c=>NICK[c]+'몽';
+const MCOL={forest:['#9be36f','#4cb93a'],sky:['#f4fbff','#9fd3f5'],town:['#ffcfa8','#f19a6b'],cave:['#c9b3ff','#8a6be0'],sea:['#8fd6ff','#2b8fe0'],home:['#ffe28a','#f0a81a'],street:['#a8f0dc','#22a88c']};
+function monSvg(c){const hb=HAB_OF[c]||'town',[b1,b2]=MCOL[hb],K2='#3b2a20';let body='';
+  if(hb==='forest')body=`<path d="M80 34 C122 34 142 64 142 104 C142 142 116 160 80 160 C44 160 18 142 18 104 C18 64 38 34 80 34Z" fill="${b1}" stroke="${K2}" stroke-width="6"/><path d="M80 34 Q68 8 94 4 Q98 24 80 34Z" fill="#46c25b" stroke="${K2}" stroke-width="5" stroke-linejoin="round"/>`;
+  else if(hb==='sky'){const cs=[[46,96,34],[80,74,40],[114,96,34],[80,118,42]];body=cs.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K2}" stroke="${K2}" stroke-width="12"/>`).join('')+cs.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${b1}"/>`).join('')+`<path d="M30 124 Q80 150 130 124" stroke="${b2}" stroke-width="6" fill="none" opacity=".6"/>`}
+  else if(hb==='town')body=`<path d="M24 92 Q10 96 14 112 Q24 110 30 102Z M136 92 Q150 96 146 112 Q136 110 130 102Z" fill="${b2}" stroke="${K2}" stroke-width="4" stroke-linejoin="round"/><circle cx="80" cy="100" r="60" fill="${b1}" stroke="${K2}" stroke-width="6"/><path d="M58 44 Q80 30 102 44" stroke="${b2}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  else if(hb==='sea')body=`<path d="M80 22 C104 58 142 80 142 112 C142 144 114 162 80 162 C46 162 18 144 18 112 C18 80 56 58 80 22Z" fill="${b1}" stroke="${K2}" stroke-width="6" stroke-linejoin="round"/><path d="M20 110 Q2 100 6 124 Q14 128 22 120Z M140 110 Q158 100 154 124 Q146 128 138 120Z" fill="${b2}" stroke="${K2}" stroke-width="4" stroke-linejoin="round"/><path d="M40 70 q8 -8 16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  else if(hb==='home')body=`<circle cx="80" cy="102" r="58" fill="${b1}" stroke="${K2}" stroke-width="6"/><path d="M40 56 L80 26 L120 56" fill="none" stroke="#e0384a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 96 Q12 100 16 116 Q26 114 32 106Z M134 96 Q148 100 144 116 Q134 114 128 106Z" fill="${b2}" stroke="${K2}" stroke-width="4" stroke-linejoin="round"/>`;
+  else if(hb==='street')body=`<rect x="24" y="44" width="112" height="116" rx="34" fill="${b1}" stroke="${K2}" stroke-width="6"/><path d="M80 44 V20" stroke="${K2}" stroke-width="4"/><circle cx="80" cy="16" r="8" fill="#ffd23f" stroke="${K2}" stroke-width="4"/><rect x="24" y="74" width="112" height="10" fill="${b2}" opacity=".5"/>`;
+  else body=`<path d="M80 30 L134 62 L126 138 L80 162 L34 138 L26 62Z" fill="${b1}" stroke="${K2}" stroke-width="6" stroke-linejoin="round"/><path d="M80 30 L60 62 L80 74 L100 62Z M26 62 L60 62 M134 62 L100 62" fill="#ffffff55" stroke="${b2}" stroke-width="3" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 160 172" aria-hidden="true"><ellipse cx="80" cy="166" rx="48" ry="6" fill="#0003"/><ellipse cx="60" cy="160" rx="15" ry="8" fill="${b2}" stroke="${K2}" stroke-width="4"/><ellipse cx="100" cy="160" rx="15" ry="8" fill="${b2}" stroke="${K2}" stroke-width="4"/>${body}
+  <circle cx="62" cy="88" r="10" fill="#fff" stroke="${K2}" stroke-width="3"/><circle cx="98" cy="88" r="10" fill="#fff" stroke="${K2}" stroke-width="3"/><circle cx="64" cy="90" r="5" fill="${K2}"/><circle cx="100" cy="90" r="5" fill="${K2}"/><circle cx="66" cy="87" r="1.8" fill="#fff"/><circle cx="102" cy="87" r="1.8" fill="#fff"/>
+  <circle cx="46" cy="104" r="6" fill="#ff8a9a" opacity=".8"/><circle cx="114" cy="104" r="6" fill="#ff8a9a" opacity=".8"/><path d="M72 104 Q80 112 88 104" stroke="${K2}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="80" cy="134" rx="24" ry="19" fill="#fff" stroke="${K2}" stroke-width="3"/><text x="80" y="147" font-size="32" text-anchor="middle" font-family="'Noto Serif KR',serif" font-weight="700" fill="${K2}">${c}</text>
+  <svg x="104" y="-4" width="58" height="58" viewBox="-12 -12 144 144"><g filter="url(#stk)">${P[c]}</g></svg>${HAB7.includes(hb)?[[14,40,1],[146,124,.8],[22,150,.7]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3Z" fill="#ffe14a" stroke="${K2}" stroke-width="1.5"/>`).join(''):''}</svg>`}
+const ORB=`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#7fe0d0" stroke="#3b2a20" stroke-width="4"/><path d="M5 30 Q30 38 55 30" stroke="#ffd23f" stroke-width="7" fill="none"/><path d="M30 22 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#fff"/><circle cx="20" cy="18" r="6" fill="#fff" opacity=".7"/></svg>`;
+const SCN={
+ sea:`<rect width="400" height="300" fill="#9fe0ff"/><circle cx="320" cy="60" r="26" fill="#ffd23f"/><rect y="120" width="400" height="80" fill="#2b8fe0"/>${[130,160,185].map(y=>`<path d="M0 ${y} q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/>`).join('')}<rect y="190" width="400" height="110" fill="#f5dca0"/>`,
+ home:`<rect width="400" height="300" fill="#fff1cf"/><rect x="40" y="40" width="90" height="70" fill="#bfe6ff" stroke="#c98a4b" stroke-width="6"/><path d="M85 40 V110 M40 75 H130" stroke="#c98a4b" stroke-width="4"/><rect x="240" y="70" width="120" height="60" rx="10" fill="#ff8a5b"/><rect x="250" y="50" width="100" height="30" rx="10" fill="#ffa77d"/><rect y="180" width="400" height="120" fill="#e3b77c"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*50} 180 V300" stroke="#d2a265" stroke-width="3"/>`).join('')}`,
+ street:`<rect width="400" height="300" fill="#c9f1ff"/>${[[30,60,70,'#ff8a5b'],[120,40,60,'#9b59d0'],[210,70,80,'#2b8fe0'],[310,50,70,'#46c25b']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${170-y}" fill="${c}" stroke="#3b2a20" stroke-width="3"/>`).join('')}<rect y="170" width="400" height="130" fill="#9aa4ad"/><path d="M0 235 H400" stroke="#fff" stroke-width="8" stroke-dasharray="30 24"/>`,
+ forest:`<rect width="400" height="300" fill="#bfe9ff"/><circle cx="340" cy="50" r="26" fill="#ffd23f"/>${[40,120,250,360].map((x,i)=>`<rect x="${x-6}" y="${120+i%2*10}" width="12" height="60" fill="#9a6a3c"/><circle cx="${x}" cy="${110+i%2*10}" r="${34-i%2*6}" fill="#3fa34d"/>`).join('')}<rect y="170" width="400" height="130" fill="#7ed957"/><path d="M0 200 Q200 180 400 205" stroke="#6cc94a" stroke-width="8" fill="none"/>`,
+ sky:`<rect width="400" height="300" fill="#7cc6f2"/><rect y="150" width="400" height="150" fill="#bfe6ff"/>${[[60,60],[200,40],[330,80],[120,130],[300,150]].map(([x,y])=>`<g fill="#fff"><circle cx="${x}" cy="${y}" r="20"/><circle cx="${x+22}" cy="${y-6}" r="24"/><circle cx="${x+44}" cy="${y}" r="18"/></g>`).join('')}<path d="M0 230 Q100 200 200 230 T400 225 V300 H0Z" fill="#fff"/>`,
+ town:`<rect width="400" height="300" fill="#ffe3c2"/><circle cx="60" cy="50" r="22" fill="#ffb627"/>${[[90,90,'#e0384a'],[200,80,'#2b8fe0'],[310,92,'#9b59d0']].map(([x,y,c])=>`<path d="M${x-40} ${y+10} L${x} ${y-24} L${x+40} ${y+10}Z" fill="${c}"/><rect x="${x-32}" y="${y+10}" width="64" height="60" fill="#fff4e0" stroke="#c98a4b" stroke-width="3"/><rect x="${x-8}" y="${y+40}" width="16" height="30" fill="#c98a4b"/>`).join('')}<rect y="170" width="400" height="130" fill="#d9b88a"/><path d="M0 230 H400" stroke="#c9a676" stroke-width="10" stroke-dasharray="30 20"/>`,
+ cave:`<rect width="400" height="300" fill="#3a2b63"/>${[[50,40],[150,30],[260,50],[350,35]].map(([x,y])=>`<path d="M${x-14} 0 L${x} ${y+20} L${x+14} 0Z" fill="#2a1f4a"/>`).join('')}${[[60,200,'#7fe0d0'],[180,210,'#ff7aa8'],[300,195,'#ffd23f'],[360,225,'#9b8cff']].map(([x,y,c])=>`<path d="M${x} ${y-40} L${x+14} ${y-10} L${x} ${y} L${x-14} ${y-10}Z" fill="${c}" opacity=".9"/>`).join('')}<rect y="190" width="400" height="110" fill="#2a1f4a"/>`};
+const BUSH={forest:'#3fa34d',sky:'#ffffff',town:'#4cb93a',cave:'#6b4fc0',sea:'#5bb8e8',home:'#c98a4b',street:'#4cb93a'};
+function tixToday(){const k=ymd(new Date());if(!S.tix||S.tix.date!==k)S.tix={date:k,used:0,bonus:0};return S.tix}
+const tixLeft=()=>{const x=tixToday();return Math.max(0,5+x.bonus-x.used)};
+S.caught=S.caught||{};
+let CH=null,rusT=null,encC=null,busy=false;
+function renderCatchTile(){const n=Object.keys(S.caught).filter(c=>info(c)).length;$('catchTix').textContent=`🎫 ${tixLeft()}장 · 친구 ${n}/100`}
+function renderMap(){$('cTix').textContent=`🎫 오늘 탐험 티켓 ${tixLeft()}장`;
+  $('cmap').innerHTML=HABS.map(h=>{const cs=[...h[2]],n=cs.filter(c=>S.caught[c]).length;return `<button class="hab" data-h="${h[0]}" style="background:${h[3]}"><svg class="deco" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[h[0]]}</svg>${HAB7.includes(h[0])?'<span class="g7">✨ 7급Ⅱ</span>':'<span class="g7 g8">8급</span>'}<b>${h[1]}</b><small>친구 ${n} / ${cs.length}</small></button>`}).join('')}
+function showSub(id){['cMap','cField','cBookV'].forEach(x=>$(x).hidden=x!==id);if(id!=='cField')clearInterval(rusT)}
+function startCatch(){show('catch');showSub('cMap');renderMap()}
+function enterHab(h){CH=HABS.find(x=>x[0]===h);showSub('cField');$('cHabName').textContent=`${CH[1]} 탐험`;drawScene()}
+function drawScene(){busy=false;$('cTix2').textContent=`🎫 ${tixLeft()}장`;
+  const pos=[[4,44],[37,48],[70,44],[18,70],[54,70]];
+  $('scene').innerHTML=`<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[CH[0]]}</svg>`+pos.map(([x,y],i)=>`<button class="bush" data-b="${i}" style="left:${x}%;top:${y}%" aria-label="풀숲"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 78 Q0 50 22 46 Q20 20 46 26 Q56 4 78 22 Q100 16 98 44 Q120 48 112 78Z" fill="${BUSH[CH[0]]}" stroke="#3b2a20" stroke-width="4" stroke-linejoin="round"/><path d="M40 60 q6 -8 12 0 M70 54 q6 -8 12 0" stroke="#3b2a20" stroke-width="3" fill="none" opacity=".35"/></svg></button>`).join('')+`<div class="sTip" id="sTip">${tixLeft()?'흔들리는 풀숲을 톡! 눌러 봐요':'오늘 티켓을 다 썼어요. 내일 또 만나요!'}</div>`;
+  clearInterval(rusT);const rus=()=>{document.querySelectorAll('#scene .bush').forEach(b=>b.classList.remove('rustle'));if(!tixLeft()||busy)return;const bs=document.querySelectorAll('#scene .bush');bs[Math.random()*bs.length|0].classList.add('rustle')};rus();rusT=setInterval(rus,3500)}
+$('cmap').addEventListener('click',e=>{const b=e.target.closest('.hab');if(b)enterHab(b.dataset.h)});
+$('scene').addEventListener('click',e=>{const b=e.target.closest('.bush');if(!b||busy)return;
+  if(!tixLeft()){$('sTip').textContent='오늘 티켓을 다 썼어요. 내일 또 만나요!';return}
+  if(!b.classList.contains('rustle')){$('sTip').textContent='여긴 조용하네… 흔들리는 풀숲을 찾아봐요!';return}
+  encounter()});
+function encounter(){busy=true;clearInterval(rusT);const cs=[...CH[2]],un=cs.filter(c=>!S.caught[c]);
+  const c=(un.length&&Math.random()<.75)?un[Math.random()*un.length|0]:cs[Math.random()*cs.length|0];encC=c;
+  const x=tixToday();x.used++;save();$('cTix2').textContent=`🎫 ${tixLeft()}장`;
+  const h=info(c),lab=`${h[1]} ${h[2]}`,pool=shuffle(H.filter(y=>(y[4]<5)===(info(c)[4]<5)&&y[0]!==c)).slice(0,2).map(y=>`${y[1]} ${y[2]}`),opts=shuffle([lab,...pool]);
+  const d=document.createElement('div');d.className='enc';d.id='enc';
+  d.innerHTML=`<div class="bubble">앗! ${S.caught[c]?'또 만난 ':''}<b>${monName(c)}</b>이 나타났어요!</div><div class="mon" id="encMon">${monSvg(c)}</div><div class="bubble" style="font-size:17px">이 친구의 뜻과 소리를 맞히면 채집 구슬을 던져요!</div><div class="copts">${opts.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div><div class="orb" id="orb">${ORB}</div>`;
+  $('scene').appendChild(d);say(`${monName(c)}이 나타났어요!`);
+  d.querySelector('.copts').addEventListener('click',ev=>{const bt=ev.target.closest('button');if(!bt||d.dataset.lock)return;d.dataset.lock=1;const ok=bt.dataset.o===lab;
+    bt.classList.add(ok?'right':'wrong');d.querySelectorAll('.copts button').forEach(x=>{if(x.dataset.o===lab)x.classList.add('right')});say(lab);
+    const orb=$('orb');setTimeout(()=>{orb.classList.add('throw');
+      if(ok){setTimeout(()=>{$('encMon').classList.add('caught')},450);setTimeout(()=>{orb.classList.remove('throw');orb.classList.add('wob')},720);setTimeout(()=>caught(c),2600)}
+      else{setTimeout(()=>{orb.classList.remove('throw');orb.classList.add('bounce');$('encMon').classList.add('flee')},700);setTimeout(()=>{d.innerHTML=`<div class="bubble">${monName(c)}이 도망갔어요! 다음에 또 만나요.<br><small>정답은 「${c}」 ${lab}</small></div><button class="b-ok" style="min-width:200px;min-height:56px;font-size:20px" id="encOk">계속 탐험하기</button>`;$('encOk').addEventListener('click',drawScene)},1500)}},500)});}
+function caught(c){const first=!S.caught[c];S.caught[c]=S.caught[c]||{n:0,first:ymd(new Date())};S.caught[c].n++;if(first){S.jelly++;S.earned=(S.earned||0)+1;$('jn').textContent=S.jelly}save();
+  const h=info(c),d=$('enc');d.className='got';
+  d.innerHTML=`<div style="position:relative"><div class="burst"></div><div class="mon">${monSvg(c)}</div></div><h3>${monName(c)}을 잡았다!</h3><p>「${c}」 ${h[1]} ${h[2]} · ${h[3]}</p><p>${first?'친구 도감에 새로 등록했어요! 젤리 1개 🍬':`벌써 ${S.caught[c].n}번째 만났어요!`}</p><div class="acts" style="width:100%;max-width:420px"><button class="b-again" id="gotBook">도감 보기</button><button class="b-ok" id="gotMore">계속 탐험</button></div>`;
+  say(`${monName(c)}을 잡았다! ${h[1]} ${h[2]}`);$('gotMore').addEventListener('click',drawScene);$('gotBook').addEventListener('click',()=>{clearInterval(rusT);S.dgGrade=info(c)[4]<5?'8':'7';show('dg');renderDogam();openMon(c)})}
+function openBook(){showSub('cBookV');const n=Object.keys(S.caught).length;$('cBookCnt').textContent=`${n} / 50`;
+  $('bookList').innerHTML=HABS.map(hb=>{const cs=[...hb[2]],k=cs.filter(c=>S.caught[c]).length;return `<div class="bhead">${hb[1]}<span>${k} / ${cs.length}</span></div><div class="book">${cs.map(c=>{const y=S.caught[c];return `<button class="bk ${y?'yes':'no'}" data-c="${c}" ${y?'':'disabled'}><div class="mon">${monSvg(c)}</div><b>${y?monName(c):'???'}</b><small>${y?info(c)[1]+' '+info(c)[2]:'아직 못 만났어요'}</small></button>`}).join('')}</div>`}).join('')}
+function openMon(c){const h=info(c),y=S.caught[c];encC=c;$('monCard').innerHTML=`<div style="width:200px;margin:0 auto;aspect-ratio:160/172">${monSvg(c)}</div><h2 style="margin:8px 0 2px">${monName(c)}</h2><p class="jua" style="font-size:22px;margin:0">「<span class="hz">${c}</span>」 ${h[1]} ${h[2]}</p><p style="color:var(--soft);margin:6px 0 0">${h[3]}<br>사는 곳: ${HABS.find(x=>x[0]===HAB_OF[c])[1]} · 만난 횟수 ${y?y.n:0}번 · 처음 만난 날 ${y?y.first:'-'}<br>${S.card[c]?'⭐ 카드로 봤어요 ':''}${S.quiz&&S.quiz[c]?'🎯 맞혔어요 ':''}${S.write[c]?'✏️ 따라 썼어요':''}</p>`;$('monOv').hidden=false;say(`${monName(c)}. ${h[1]} ${h[2]}`)}
+$('bookList').addEventListener('click',e=>{const b=e.target.closest('.bk.yes');if(b)openMon(b.dataset.c)});
+$('monSay').addEventListener('click',()=>{const h=info(encC);say(`${h[1]} ${h[2]}`)});
+$('monClose').addEventListener('click',()=>$('monOv').hidden=true);
+$('cBook').addEventListener('click',()=>{clearInterval(rusT);show('dg');renderDogam()});
+$('cBack').addEventListener('click',()=>{showSub('cMap');renderMap()});
+$('cBookBack').addEventListener('click',()=>{showSub('cMap');renderMap()});
+$('goCatch').addEventListener('click',startCatch);
 /* ---------- 이어하기 ---------- */
 function setResume(o){S.resume=Object.assign({},JSON.parse(JSON.stringify(o)),{stage:S.stage,ts:Date.now()});save()}
 const MODE_NAME={card:'변신 카드',write:'획순 따라쓰기',quiz:'골라 맞히기',mole:'두더지 잡기'};
@@ -1018,10 +1175,10 @@ $('pmenu').addEventListener('toggle',()=>{if(!$('pmenu').open){$('pLock').hidden
 const renderPName=()=>{$('pStageName').textContent=`현재 단계 도감 초기화 (${S.stage+1}단계 ${STG[S.stage][0]})`};
 const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
 const RESET={
- stage:{t:()=>`${S.stage+1}단계 ${STG[S.stage][0]} 도감을 지울까요?`,s:'이 단계 10자의 카드·맞히기·따라쓰기 표시와 두더지 최고 기록이 지워져요.',f:()=>{stageChars(S.stage).forEach(c=>{delete S.card[c];delete S.write[c];if(S.quiz)delete S.quiz[c]});if(S.moleBest)delete S.moleBest[S.stage];if(S.resume&&S.resume.stage===S.stage)S.resume=null}},
- dogam:{t:()=>'도감 전체를 지울까요?',s:'100자 모두의 표시, 직접 그린 그림, 두더지 기록이 지워져요. 젤리는 남아요.',f:()=>{S.card={};S.write={};S.quiz={};S.moleBest={};S.resume=null;S.daily=null;DR={};saveDR()}},
+ stage:{t:()=>`${S.stage+1}단계 ${STG[S.stage][0]} 도감을 지울까요?`,s:'이 단계 10자의 채집한 친구, 카드·맞히기·따라쓰기 표시, 두더지 최고 기록이 지워져요.',f:()=>{stageChars(S.stage).forEach(c=>{delete S.card[c];delete S.write[c];if(S.quiz)delete S.quiz[c];if(S.caught)delete S.caught[c]});if(S.moleBest)delete S.moleBest[S.stage];if(S.resume&&S.resume.stage===S.stage)S.resume=null}},
+ dogam:{t:()=>'도감 전체를 지울까요? (친구 포함)',s:'채집한 친구 100마리와 모든 표시, 두더지 기록이 지워져요. 젤리와 꾸미기 물건은 남아요.',f:()=>{S.caught={};S.card={};S.write={};S.quiz={};S.moleBest={};S.resume=null;S.daily=null;DR={};saveDR()}},
  jelly:{t:()=>`젤리 ${S.jelly}개를 모두 지울까요?`,s:'젤리 병이 비워지고 메달도 잠겨요. 이미 산 꾸미기 물건은 남아요.',f:()=>{S.jelly=0;S.earned=0}},
- all:{t:()=>'모두 처음부터 시작할까요?',s:'도감, 젤리, 꾸미기 물건, 이어하기, 연속 공부 기록이 모두 지워져요. 캐릭터·목소리·하루 공부량 설정은 남아요.',f:()=>{S.card={};S.write={};S.quiz={};S.moleBest={};S.resume=null;S.jelly=0;S.stage=0;S.daily=null;S.hist=[];S.streak={count:0,last:null};S.earned=0;S.owned=['sky'];S.wear={bg:'sky'};DR={};saveDR();renderMas()}}};
+ all:{t:()=>'모두 처음부터 시작할까요?',s:'도감, 젤리, 꾸미기 물건, 이어하기, 연속 공부 기록이 모두 지워져요. 캐릭터·목소리·하루 공부량 설정은 남아요.',f:()=>{S.card={};S.write={};S.quiz={};S.moleBest={};S.resume=null;S.jelly=0;S.stage=0;S.daily=null;S.hist=[];S.streak={count:0,last:null};S.earned=0;S.caught={};S.tix=null;S.owned=['sky'];S.wear={bg:'sky'};DR={};saveDR();renderMas()}}};
 let pend=null;
 document.querySelector('#pOpen .pbtns').addEventListener('click',e=>{const b=e.target.closest('.pb2');if(!b)return;pend=b.dataset.r;$('cfmT').textContent=RESET[pend].t();$('cfmS').textContent=RESET[pend].s;$('cfm').hidden=false});
 $('cfmNo').addEventListener('click',()=>{$('cfm').hidden=true;pend=null});
@@ -1032,7 +1189,7 @@ $('goQuiz').addEventListener('click',()=>startQuiz());
 $('goCard').addEventListener('click',()=>startCards());
 $('goWrite').addEventListener('click',()=>startWrite());
 
-$('back').addEventListener('click',()=>{try{writer&&writer.cancelQuiz()}catch(e){}mStop();DAILY=null;W_LIST=null;show('home')});
+$('back').addEventListener('click',()=>{try{writer&&writer.cancelQuiz()}catch(e){}mStop();try{clearInterval(rusT)}catch(e){}DAILY=null;W_LIST=null;show('home')});
 $('dHome').addEventListener('click',()=>{DAILY=null;show('home')});
 $('dWrite').addEventListener('click',()=>{if(DAILY==='card'){DAILY=null;ensureDaily();const n=S.daily.chars.find(x=>!S.daily.done.write[x]);startWrite(n||S.daily.chars[0],S.daily.chars)}else startWrite()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(writer&&!$('write').hidden){$('hw').innerHTML='';writer=null;loadChar(cur)}if(!$('draw').hidden)sizeCv()},300)});
