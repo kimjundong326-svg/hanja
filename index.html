@@ -184,8 +184,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <button class="mode" id="goQuiz"><span>골라 맞히기</span><div class="art" style="background:#9b7bf0"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="34" y="6" width="52" height="46" rx="10" fill="#fff" stroke="#3b2a20" stroke-width="4"/><text x="60" y="42" font-size="32" text-anchor="middle" fill="#e0384a" font-family="serif" font-weight="700">水</text><rect x="8" y="60" width="50" height="20" rx="8" fill="#fff" stroke="#3b2a20" stroke-width="3"/><rect x="62" y="60" width="50" height="20" rx="8" fill="#46c25b" stroke="#3b2a20" stroke-width="3"/><rect x="8" y="84" width="50" height="20" rx="8" fill="#fff" stroke="#3b2a20" stroke-width="3"/><rect x="62" y="84" width="50" height="20" rx="8" fill="#fff" stroke="#3b2a20" stroke-width="3"/><path d="M80 70 l5 5 l9 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg><i class="go">시작하기 ▸</i></div></button>
     <button class="mode" id="goMole"><span>두더지 잡기</span><div class="art" style="background:#7ed957"><svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="96" rx="46" ry="12" fill="#5a3a1e"/><path d="M30 96 V58 Q30 28 60 28 Q90 28 90 58 V96Z" fill="#a86b3c" stroke="#3b2a20" stroke-width="4"/><circle cx="50" cy="52" r="4" fill="#3b2a20"/><circle cx="70" cy="52" r="4" fill="#3b2a20"/><ellipse cx="60" cy="62" rx="7" ry="5" fill="#ff8a9a" stroke="#3b2a20" stroke-width="2"/><rect x="40" y="68" width="40" height="30" rx="5" fill="#fff" stroke="#3b2a20" stroke-width="3"/><text x="60" y="92" font-size="24" text-anchor="middle" fill="#e0384a" font-family="serif" font-weight="700">山</text><path d="M14 104 Q60 88 106 104" stroke="#4cb93a" stroke-width="8" fill="none"/><g transform="rotate(-30 98 26)"><rect x="92" y="6" width="12" height="40" rx="3" fill="#ffd23f" stroke="#3b2a20" stroke-width="3"/><rect x="82" y="0" width="32" height="16" rx="5" fill="#e0384a" stroke="#3b2a20" stroke-width="3"/></g></svg><i class="go">시작하기 ▸</i></div></button>
   </div>
-  <div class="pill">하나씩 모으는 <b>「나의 한자 도감」</b></div>
-  <div id="dogam"></div>
+  <style>
+  .dgBtn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#1565c8;color:#fff;border:4px solid var(--k);box-shadow:0 6px 0 var(--k);border-radius:24px;padding:14px 18px;margin:4px 0 22px;min-height:110px}
+  .dgBtn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--k)}
+  .dgBtn svg{flex:none;width:80px;height:80px}
+  .dgBtn b{display:block;font-family:"Black Han Sans",Jua;font-weight:400;font-size:26px;line-height:1.1}
+  .dgBtn .gr{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .dgBtn .gr span{font-family:Jua;font-size:15px;background:#ffffff26;border-radius:99px;padding:3px 12px}
+  .dgBtn .go3{margin-left:auto;font-family:Jua;font-size:18px;color:#ffe14a;white-space:nowrap}
+  </style>
+  <button class="dgBtn" id="goDogam"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="8" width="58" height="66" rx="8" fill="#ffd23f" stroke="#3b2a20" stroke-width="4"/><rect x="10" y="8" width="14" height="66" rx="6" fill="#f5a300" stroke="#3b2a20" stroke-width="4"/><rect x="32" y="20" width="28" height="28" rx="5" fill="#fff" stroke="#3b2a20" stroke-width="3"/><text x="46" y="42" font-size="20" text-anchor="middle" fill="#e0384a" font-family="serif" font-weight="700">字</text><path d="M34 58h24M34 64h16" stroke="#3b2a20" stroke-width="3" stroke-linecap="round"/></svg><span><b>나의 한자 도감</b><span class="gr" id="dgSum"></span></span><span class="go3">열기 ▸</span></button>
   <details class="vset"><summary>🔊 목소리 설정</summary>
     <p style="font-size:14px;color:var(--soft);margin:6px 0 10px">기기에 깔린 한국어 음성 중에서 골라요. ⭐가 가장 자연스러울 가능성이 높은 음성이에요.</p>
     <p id="vcount" style="font-size:13px;color:var(--soft);margin:0 0 6px"></p><div id="vlist"></div>
@@ -216,7 +224,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
       </div>
     </div>
   </details>
-  <p style="font-size:13px;color:var(--soft);margin-top:10px">⭐ 카드로 봤어요 · 🎯 맞혔어요 · ✏️ 따라 썼어요 — 따라 쓰면 칸이 노랗게 채워져요.</p>
+
 </section>
 
 <!-- CARD MODE -->
@@ -323,6 +331,22 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <div class="dacts"><button class="b-again" id="dUndo">↶ 되돌리기</button><button class="b-again" id="dClear">다 지우기</button><button class="b-ok" id="dSave">도감에 붙이기</button></div>
     <div class="stamp" id="dstamp" hidden><img id="dimg" alt="내가 그린 그림"><div class="jua" style="font-size:22px">도감에 붙였어요!</div><div class="jua" style="font-size:17px;color:var(--soft)" id="dstampTxt"></div><div class="acts" style="width:100%;max-width:320px;margin-top:4px"><button class="b-again" id="dAgain">다시 그리기</button><button class="b-ok" id="dNext">다음 한자 →</button></div></div>
   </div>
+</section>
+
+<!-- DOGAM VIEW -->
+<style>
+.gtabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.gtab{display:block;text-align:left;padding:10px 14px;background:var(--card);border:3px solid var(--line);border-radius:20px;color:var(--ink);min-height:84px}
+.gtab b{display:block;font-family:"Black Han Sans",Jua;font-weight:400;font-size:24px}
+.gtab small{display:block;font-family:Jua;font-size:14px;color:var(--soft);margin:2px 0 6px}
+.gtab .gb{display:block;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.gtab .gb i{display:block;height:100%;background:#ffb627}
+.gtab.on{background:#fff3c4;border-color:var(--k);box-shadow:0 4px 0 var(--k);color:var(--k)}
+.slot.got{cursor:pointer}
+</style>
+<section id="dg" hidden>
+  <div class="gtabs" id="gtabs"></div>
+  <div id="dogam"></div>
+  <p style="font-size:13px;color:var(--soft);margin-top:12px">⭐ 카드로 봤어요 · 🎯 맞혔어요 · ✏️ 따라 썼어요 — 따라 쓰면 칸이 노랗게 채워지고, 채워진 칸을 누르면 읽어 줘요.</p>
 </section>
 
 <!-- QUIZ MODE -->
@@ -709,8 +733,8 @@ function renderVoices(){const box=$('vlist');if(!box)return;
   box.querySelectorAll('.vbtn span').forEach((s,i)=>s.textContent=VO[i].name);
   $('vmute').classList.toggle('on',!!S.mute);$('vslow').classList.toggle('on',S.rate==='slow')}
 
-const views=['home','card','write','draw','quiz','mole','done'];
-const TT={home:'한자<em>놀이터</em>',card:'변신 <em>카드</em>',write:'획순 <em>따라쓰기</em>',draw:'내가 그린 <em>한자</em>',quiz:'골라 <em>맞히기</em>',mole:'두더지 <em>잡기</em>',done:'잘했어요<em>!</em>'};
+const views=['home','card','write','draw','quiz','mole','dg','done'];
+const TT={home:'한자<em>놀이터</em>',card:'변신 <em>카드</em>',write:'획순 <em>따라쓰기</em>',draw:'내가 그린 <em>한자</em>',quiz:'골라 <em>맞히기</em>',dg:'나의 한자 <em>도감</em>',mole:'두더지 <em>잡기</em>',done:'잘했어요<em>!</em>'};
 const show=v=>{views.forEach(x=>$(x).hidden=x!==v);$('back').hidden=v==='home';$('ttl').innerHTML=TT[v];window.scrollTo(0,0);if(v==='home')renderHome()};
 
 /* ---------- 홈 ---------- */
@@ -720,8 +744,9 @@ function renderHome(){if(typeof renderResume==='function')renderResume();if(type
   $('pbar').style.width=(n/H.length*100)+'%';$('ptxt').textContent=`모은 한자 ${n} / ${H.length}`;
   $('tabs').innerHTML=STG.map((s,i)=>{const got=stageChars(i).filter(c=>S.write[c]).length;return `<button class="tab ${i===S.stage?'sel':''}" data-s="${i}" role="tab" aria-selected="${i===S.stage}">${i+1}단계 ${s[0]}<small>${GR(i)} · ${got} / 10</small></button>`}).join('');
   $('mpill').innerHTML=`${S.stage+1}단계 <b>「${STG[S.stage][0]}」</b> 한자 놀이`;
-  $('dogam').innerHTML=STG.map((s,i)=>{const cs=stageChars(i),got=cs.filter(c=>S.write[c]).length;
-    return `${i===0||i===5?`<div class="pill" style="margin-top:18px"><b>${GR(i)}</b> 한자 ${i===0?'50자':'신출 50자'}</div>`:''}<div class="grp">${i+1}단계 ${s[0]}<span>${got} / 10</span></div><div class="grid">${cs.map(c=>{const g=S.write[c],d=okImg(DR[c]);return `<div class="slot ${g?'got':''}">${g||d?pic(c):''}<b class="hz">${g||d?c:'?'}</b><span class="st">${S.card[c]?'⭐':''}${S.quiz&&S.quiz[c]?'🎯':''}${g?'✏️':''}${d?'🖍️':''}</span></div>`}).join('')}</div>`}).join('');
+  const gc=g=>H.filter(h=>(g==='8'?h[4]<5:h[4]>=5)&&S.write[h[0]]).length;
+  $('dgSum').innerHTML=`<span>8급 ${gc('8')} / 50</span><span>7급Ⅱ ${gc('7')} / 50</span>`;
+  if(!$('dg').hidden)renderDogam();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.stage=+b.dataset.s;save();renderHome()});
 
@@ -953,6 +978,17 @@ $('planN').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('planR').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.plan.review=+b.dataset.r;planChanged()});
 $('planD').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.d,i=S.plan.days.indexOf(n);if(i<0)S.plan.days.push(n);else S.plan.days.splice(i,1);planChanged()});
 renderPlan();
+
+/* ---------- 도감 페이지 ---------- */
+function renderDogam(){const g=S.dgGrade||'8';
+  const gc=x=>H.filter(h=>(x==='8'?h[4]<5:h[4]>=5)&&S.write[h[0]]).length;
+  $('gtabs').innerHTML=[['8','8급','8급 한자 50자'],['7','7급Ⅱ','7급Ⅱ 신출 50자']].map(([k,l,s])=>{const n=gc(k);return `<button class="gtab ${g===k?'on':''}" data-g="${k}"><b>${l}</b><small>${s} · ${n} / 50 모음</small><span class="gb"><i style="width:${n*2}%"></i></span></button>`}).join('');
+  const idx=g==='8'?[0,1,2,3,4]:[5,6,7,8,9];
+  $('dogam').innerHTML=idx.map(i=>{const s=STG[i],cs=stageChars(i),got=cs.filter(c=>S.write[c]).length;
+    return `<div class="grp">${i+1}단계 ${s[0]}<span>${got} / 10</span></div><div class="grid">${cs.map(c=>{const gg=S.write[c],d=okImg(DR[c]);return `<div class="slot ${gg?'got':''}" ${gg?`data-c="${c}" role="button" tabindex="0"`:''}>${gg||d?pic(c):''}<b class="hz">${gg||d?c:'?'}</b><span class="st">${S.card[c]?'⭐':''}${S.quiz&&S.quiz[c]?'🎯':''}${gg?'✏️':''}${d?'🖍️':''}</span></div>`}).join('')}</div>`}).join('')}
+$('goDogam').addEventListener('click',()=>{show('dg');renderDogam()});
+$('gtabs').addEventListener('click',e=>{const b=e.target.closest('.gtab');if(!b)return;S.dgGrade=b.dataset.g;save();renderDogam()});
+$('dogam').addEventListener('click',e=>{const s=e.target.closest('.slot[data-c]');if(!s)return;const h=info(s.dataset.c);say(`${h[1]} ${h[2]}`);s.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:350})});
 /* ---------- 이어하기 ---------- */
 function setResume(o){S.resume=Object.assign({},JSON.parse(JSON.stringify(o)),{stage:S.stage,ts:Date.now()});save()}
 const MODE_NAME={card:'변신 카드',write:'획순 따라쓰기',quiz:'골라 맞히기',mole:'두더지 잡기'};
