@@ -143,7 +143,6 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .tdone{text-align:center;font-family:"Black Han Sans",Jua;font-size:22px;color:#2f9e48;margin-top:10px}
 @media(min-width:700px){.today{padding:18px 22px}.tdh h2{font-size:28px}.tchars{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.tch .pic{width:72px;height:72px}.tch b{font-size:40px}.tasks{grid-template-columns:repeat(3,minmax(0,1fr))}.task{min-height:72px}}
 </style>
-  <div class="today" id="today"></div>
   <div class="hero">
     <svg class="hill" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q80 20 170 50 T400 40 V110 H0Z" fill="#7ed957"/><path d="M0 85 Q120 55 240 80 T400 72 V110 H0Z" fill="#4cb93a"/></svg>
     <h2 class="t big">한자<br>그림 도감</h2>
@@ -151,7 +150,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <button class="mas" id="mas" aria-label="캐릭터 바꾸기"></button><span class="masTip">캐릭터 바꾸기</span>
     <div class="pb"><div class="bar"><i id="pbar" style="width:0"></i></div><div class="jua" style="margin-top:4px;font-size:17px;color:#fff;text-shadow:0 2px 0 #2a6a1f" id="ptxt">모은 한자 0 / 100</div></div>
   </div>
-  <style>
+  <div class="today" id="today"></div>
+<style>
 .resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:4px solid var(--k);box-shadow:0 5px 0 var(--k);border-radius:22px;padding:10px 14px;margin:0 0 16px;min-height:72px;color:var(--k)}
 .resume .pl{flex:none;width:50px;height:50px;border-radius:50%;background:#ff7a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;border:3px solid var(--k)}
 .resume b{display:block;font-family:"Black Han Sans",Jua;font-weight:400;font-size:20px}
