@@ -62,7 +62,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .stamp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:24px;animation:pop .5s cubic-bezier(.3,1.6,.5,1);z-index:5;padding:16px;text-align:center}
 .stamp .ring{width:150px;height:150px;border:7px solid var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--red);font-family:Jua;font-size:28px;text-align:center;line-height:1.1;transform:rotate(-12deg)}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.prow{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}.prow>span{font-family:Jua;font-size:15px;width:72px;flex:none}.seg{display:flex;gap:6px;flex-wrap:wrap;flex:1}.seg button{min-height:42px;min-width:44px;padding:0 10px;background:var(--bg);border:2px solid var(--line);font-size:16px;color:var(--ink)}.seg button.on{background:#1565c8;color:#fff;border-color:var(--k)}
+.prow{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}.prow>span{font-family:Jua;font-size:15px;width:76px;flex:none}.seg{display:flex;gap:6px;flex-wrap:wrap;flex:1}.seg button{min-height:42px;min-width:44px;padding:0 10px;background:var(--bg);border:2px solid var(--line);font-size:16px;color:var(--ink)}.seg button.on{background:#1565c8;color:#fff;border-color:var(--k)}
 .hold{position:relative;overflow:hidden;width:100%;min-height:54px;background:var(--bg);border:3px solid var(--k);font-size:18px;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffd23f;transition:width .1s linear}.hold span{position:relative}.pbtns{display:grid;gap:8px}.pb2{display:block;width:100%;text-align:left;padding:10px 14px;background:var(--bg);border:2px solid var(--line);color:var(--ink)}.pb2 b{display:block;font-size:18px;font-weight:400}.pb2 small{display:block;font-family:"Gowun Dodum";font-size:13px;color:var(--soft)}.pb2.danger{border-color:var(--red)}.pb2.danger b{color:var(--red)}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b211b;color:#fff;font-family:Jua;font-size:17px;padding:10px 20px;border-radius:99px;z-index:60;animation:fade .3s}
 .vset{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 14px;margin-top:18px}.vset summary{font-family:Jua;font-size:19px;cursor:pointer;min-height:36px;display:flex;align-items:center}.vbtn{display:block;width:100%;text-align:left;min-height:44px;margin-bottom:6px;background:var(--bg);border:2px solid var(--line);font-family:"Gowun Dodum";font-size:15px}.vbtn.sel{border:3px solid var(--k);background:#ffe9a8;color:#3b2a20}
 .pic img{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block}
@@ -183,6 +183,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <div id="pOpen" hidden>
       <div class="plan">
         <b class="jua" style="font-size:18px">하루 공부량</b>
+        <div class="prow"><span>출제 범위</span><div class="seg" id="planG"></div></div>
+        <div class="prow"><span>출제 순서</span><div class="seg" id="planO"></div></div>
         <div class="prow"><span>새 한자</span><div class="seg" id="planN"></div></div>
         <div class="prow"><span>복습 문제</span><div class="seg" id="planR"></div></div>
         <div class="prow"><span>공부 요일</span><div class="seg" id="planD"></div></div>
@@ -877,13 +879,15 @@ $('goMole').addEventListener('click',startMole);
 let DAILY=null,W_LIST=null,Q_LIST=null;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const WD=['일','월','화','수','목','금','토'];
-S.plan=Object.assign({n:3,review:5,days:[2,4,6]},S.plan||{});
+S.plan=Object.assign({n:3,review:5,days:[2,4,6],range:'8',order:'seq'},S.plan||{});
 S.hist=Array.isArray(S.hist)?S.hist:[];S.streak=S.streak||{count:0,last:null};
 const isSch=d=>!S.plan.days.length||S.plan.days.includes(d.getDay());
 function makeDaily(today){
-  let chars=H.map(h=>h[0]).filter(c=>!S.write[c]).slice(0,S.plan.n);
+  const pool=H.filter(h=>S.plan.range==='all'||(S.plan.range==='8'?h[4]<5:h[4]>=5)).map(h=>h[0]);
+  let fresh=pool.filter(c=>!S.write[c]);if(S.plan.order==='rand')fresh=shuffle(fresh);
+  let chars=fresh.slice(0,S.plan.n);
+  if(!chars.length)chars=shuffle(pool.slice()).slice(0,S.plan.n);
   const learned=H.map(h=>h[0]).filter(c=>S.write[c]&&!chars.includes(c));
-  if(!chars.length)chars=shuffle(learned.slice()).slice(0,S.plan.n);
   let rev=shuffle(learned.filter(c=>!chars.includes(c))).slice(0,S.plan.review);
   if(rev.length<S.plan.review)rev=rev.concat(shuffle(chars.slice())).slice(0,S.plan.review);
   return {date:today,chars,review:rev,done:{card:false,write:{},review:false},rewarded:false}}
@@ -895,7 +899,7 @@ function renderToday(){const {d,card,write,w,review}=dState(),now=new Date(),sch
   for(let i=0;i<7;i++){const x=new Date(base);x.setDate(base.getDate()+i);const k=ymd(x);wk.push(`<span class="${isSch(x)?'sch':''} ${S.hist.includes(k)?'ok':''} ${k===d.date?'now':''}">${WD[i]}${S.hist.includes(k)?' ✓':''}</span>`)}
   const all=card&&write&&review,next=!card?1:!write?2:!review?3:0;
   const task=(n,done,title,sub,go)=>`<button class="task ${done?'done':''} ${next===n?'next':''}" data-t="${n}"><span class="no">${done?'✓':n}</span><span><b>${title}</b><small>${sub}</small></span><span class="go2">${done?'다시 하기':go}</span></button>`;
-  $('today').innerHTML=`<div class="tdh"><h2>오늘의 공부<small>${now.getMonth()+1}월 ${now.getDate()}일 (${WD[now.getDay()]})</small></h2><span class="streak">🔥 ${S.streak.count||0}번 연속</span></div>
+  $('today').innerHTML=`<div class="tdh"><h2>오늘의 공부<small>${now.getMonth()+1}월 ${now.getDate()}일 (${WD[now.getDay()]}) · ${{'8':'8급','7':'7급Ⅱ','all':'전체'}[S.plan.range]}${S.plan.order==='rand'?' 랜덤':''}</small></h2><span class="streak">🔥 ${S.streak.count||0}번 연속</span></div>
   <div class="week">${wk.join('')}</div>${sch?'':'<p class="rest">오늘은 쉬는 날이에요. 그래도 하고 싶으면 해도 돼요!</p>'}
   <div class="tchars">${d.chars.map(c=>{const h=info(c);return `<div class="tch ${d.done.write[c]?'ok':''}">${art(c,false)}<b class="hz">${c}</b><span>${h[1]} ${h[2]}</span></div>`}).join('')}</div>
   <div class="tasks">${task(1,card,'변신 카드로 만나기',`새 한자 ${d.chars.length}자`,'시작 ▸')}${task(2,write,'따라 쓰기',`${w} / ${d.chars.length}자 완료`,'쓰기 ▸')}${task(3,review,'복습 퀴즈',`${d.review.length}문제`,'풀기 ▸')}</div>
@@ -912,10 +916,14 @@ function checkDaily(){const {d,card,write,review}=dState();if(!(card&&write&&rev
 $('dayClose').addEventListener('click',()=>$('dayOv').hidden=true);
 /* 부모님 메뉴: 하루 공부량 */
 function renderPlan(){
+  $('planG').innerHTML=[['8','8급'],['7','7급Ⅱ'],['all','전체 100자']].map(([v,l])=>`<button class="${S.plan.range===v?'on':''}" data-g="${v}">${l}</button>`).join('');
+  $('planO').innerHTML=[['seq','순서대로'],['rand','랜덤']].map(([v,l])=>`<button class="${S.plan.order===v?'on':''}" data-o="${v}">${l}</button>`).join('');
   $('planN').innerHTML=[1,2,3,4,5].map(n=>`<button class="${S.plan.n===n?'on':''}" data-n="${n}">${n}자</button>`).join('');
   $('planR').innerHTML=[3,5,10].map(n=>`<button class="${S.plan.review===n?'on':''}" data-r="${n}">${n}문제</button>`).join('');
   $('planD').innerHTML=[1,2,3,4,5,6,0].map(n=>`<button class="${S.plan.days.includes(n)?'on':''}" data-d="${n}">${WD[n]}</button>`).join('')}
 function planChanged(){if(!dStarted()){S.daily=null;ensureDaily()}save();renderPlan();renderHome()}
+$('planG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.plan.range=b.dataset.g;planChanged()});
+$('planO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.plan.order=b.dataset.o;planChanged()});
 $('planN').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.plan.n=+b.dataset.n;planChanged()});
 $('planR').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.plan.review=+b.dataset.r;planChanged()});
 $('planD').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.d,i=S.plan.days.indexOf(n);if(i<0)S.plan.days.push(n);else S.plan.days.splice(i,1);planChanged()});
