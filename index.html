@@ -1165,7 +1165,7 @@ $('cBookBack').addEventListener('click',()=>{showSub('cMap');renderMap()});
 $('goCatch').addEventListener('click',startCatch);
 
 /* ---------- 글씨 색 ---------- */
-const PENS=[['#e0384a','빨강'],['#ff7a1a','주황'],['#e0a800','노랑'],['#2f9e48','초록'],['#1565c8','파랑'],['#9b59d0','보라'],['#ff4f86','분홍'],['#3b2a20','검정']];
+const PENS=[['#e0384a','빨강'],['#ff7a1a','주황'],['#e0a800','노랑'],['#2f9e48','초록'],['#29a9e8','하늘'],['#1565c8','파랑'],['#9b59d0','보라'],['#ff4f86','분홍'],['#3b2a20','검정']];
 function renderPens(){const cur=S.pen||'#e0384a';$('penPrev').style.color=cur;$('pens').innerHTML=PENS.map(([c,n])=>`<button class="${c===cur?'on':''}" data-c="${c}"><i style="background:${c}"></i>${n}</button>`).join('')}
 $('pens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pen=b.dataset.c;save();renderPens();
   try{if(writer){writer.updateColor('strokeColor',S.pen);writer.updateColor('radicalColor',S.pen)}}catch(x){}});
