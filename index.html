@@ -166,9 +166,10 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <svg class="hill" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q80 20 170 50 T400 40 V110 H0Z" fill="#7ed957"/><path d="M0 85 Q120 55 240 80 T400 72 V110 H0Z" fill="#4cb93a"/></svg>
     <h2 class="t big">한자<br>그림 도감</h2>
     <p class="s">그림이 한자로 변신해요!</p>
-    <button class="mas" id="mas" aria-label="캐릭터 바꾸기"></button><span class="masTip">캐릭터 바꾸기</span><button class="dressBtn" id="dressBtn">👒 꾸미기</button>
+    <button class="mas" id="mas" aria-label="캐릭터 바꾸기"></button><span class="masTip">캐릭터 바꾸기</span><button class="dressBtn" id="dressBtn">👒 꾸미기</button><button class="xhero" id="xHero" hidden></button>
     <div class="pb"><div class="bar"><i id="pbar" style="width:0"></i></div><div class="jua" style="margin-top:4px;font-size:17px;color:#fff;text-shadow:0 2px 0 #2a6a1f" id="ptxt">모은 한자 0 / 100</div></div>
   </div>
+  <button class="xbar" id="xBar" hidden></button>
   <div class="today" id="today"></div>
 <style>
 .resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:4px solid var(--k);box-shadow:0 5px 0 var(--k);border-radius:22px;padding:10px 14px;margin:0 0 16px;min-height:72px;color:var(--k)}
@@ -513,6 +514,9 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   <div class="tray" id="tray"></div>
 </section>
 
+<!-- XMAS -->
+<section id="xmas" hidden><div class="xst" id="xst"></div><div class="xpn" id="xpn"></div></section>
+
 <!-- DONE -->
 <section id="done" hidden style="text-align:center;padding-top:30px">
   <svg width="140" height="140" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#ffb627"/><path d="M38 64 l16 16 l30 -36" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -738,6 +742,40 @@ input,textarea{user-select:text;-webkit-user-select:text}
 }
 @media (min-width:900px) and (orientation:landscape) and (min-height:600px){body[data-view=room]{overflow:hidden;height:100dvh}body[data-view=room] .app{padding-bottom:0}}
 body[data-view=room] .foot{display:none}
+/* ---- 크리스마스 이벤트 (12/24~31) ---- */
+.hero.xm:not([class*="th-"]){background:#27458a}.hero.xm:not([class*="th-"]) .hill path:first-child{fill:#cfe6fa}.hero.xm:not([class*="th-"]) .hill path:last-child{fill:#fff}.hero.xm:not([class*="th-"]) #ptxt{color:#2b4a66!important;text-shadow:none!important}
+.hero .xdeco{position:absolute;inset:0;pointer-events:none}.xdeco .gar{position:absolute;left:0;top:0;width:100%;height:38px}
+.tw1{animation:tw 1.6s steps(1) infinite}.tw2{animation:tw 1.6s steps(1) .8s infinite}@keyframes tw{0%{opacity:1}50%{opacity:.4}}
+.fl2{position:absolute;top:-14px;border-radius:50%;background:#fff;opacity:.9;animation:snw linear infinite;will-change:transform}
+@keyframes snw{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(14px,calc(var(--h)*.5),0)}100%{transform:translate3d(0,var(--h),0)}}
+.xbar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#c9283a;color:#fff;border:4px solid var(--k);box-shadow:0 5px 0 var(--k);border-radius:22px;padding:8px 14px 8px 10px;margin:0 0 16px;min-height:78px}
+.xbar:active{transform:translateY(3px);box-shadow:0 2px 0 var(--k)}.xbar svg{flex:none;width:52px;height:62px}.xbar b{display:block;font-family:"Black Han Sans",Jua;font-weight:400;font-size:21px;line-height:1.15}.xbar small{display:block;font-family:Jua;font-size:15px;color:#ffe9c9;margin-top:3px;text-wrap:balance}.xbar em{margin-left:auto;font-style:normal;font-family:Jua;font-size:16px;color:#ffe14a;white-space:nowrap}
+.xhero{display:none;position:absolute;right:366px;bottom:6px;width:178px;padding:0;background:none;color:var(--k);flex-direction:column;align-items:center;z-index:1}
+.xhero:active{transform:scale(.96)}.xhero svg{width:120px;height:146px;display:block}.xhero span{background:#c9283a;color:#fff;border:3px solid var(--k);box-shadow:0 3px 0 var(--k);border-radius:99px;font-family:Jua;font-size:17px;line-height:1;padding:8px 14px;margin-top:-10px;white-space:nowrap}
+.xwig{animation:xwig 1.8s ease-in-out infinite;transform-origin:50% 90%}@keyframes xwig{0%,60%,100%{transform:none}70%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}
+@media (min-width:900px) and (orientation:landscape) and (min-height:600px){.xbar{display:none}.xhero{display:flex}.hero.xm .pb{max-width:500px}}
+#xmas{display:grid;gap:12px;grid-template-rows:minmax(190px,1fr) auto;height:calc(100dvh - 98px)}#xmas[hidden]{display:none}
+.xst{position:relative;overflow:hidden;border:4px solid var(--k);border-radius:26px;background:linear-gradient(#1b2c62,#36589f 88%,#fff 88%);min-height:0}
+.xst>svg{position:absolute;inset:0;width:100%;height:100%}
+.orn{cursor:pointer;outline:none}.orn .oi{transform-box:fill-box;transform-origin:50% 0}.orn.pop .oi{animation:opop .5s cubic-bezier(.3,1.6,.5,1)}.orn.xsw .oi{animation:osw .7s}
+@keyframes opop{from{transform:scale(1.7)}}@keyframes osw{20%{transform:rotate(18deg)}45%{transform:rotate(-14deg)}70%{transform:rotate(8deg)}}
+.xt .lt{opacity:.28}.xt.lit .lt{opacity:1}.xt .halo{opacity:0;transition:opacity .8s}.xt.lit .halo{opacity:1}.xt .star{fill:#8e8a78;transition:fill .6s}.xt.lit .star{fill:#ffd23f}
+.xgb.hop{cursor:pointer}.xgb.hop .gi2{transform-box:fill-box;transform-origin:50% 100%;animation:xwig 1.1s ease-in-out infinite}
+.xmc.hop .mi{animation:chr .5s}
+.xpn{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.xdots{display:flex;gap:8px}.xdots i{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}.xdots i.on{background:#e0384a;border-color:var(--k)}
+.xpn h2{font-family:"Black Han Sans",Jua;font-weight:400;font-size:27px;line-height:1.2;margin:0;text-wrap:balance}.xpn h2 em{font-style:normal;color:#d8283c}.xpn p{font-family:Jua;font-size:17px;color:var(--soft);margin:0;text-wrap:balance}
+.xop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-top:2px}.xop button{position:relative;padding:0;background:none;min-height:88px;border-radius:24px}.xop svg{display:block;width:100%;height:auto;max-height:190px}.xop button:active svg{transform:scale(.94)}
+.xop button.xno{opacity:.28}.xop button.xno svg{animation:osw .5s}.xop button.xtip svg{animation:xwig .9s ease-in-out infinite}.xop button.xgone{visibility:hidden}
+.xacts{display:grid;gap:10px;width:100%;max-width:420px;margin-top:4px}.xacts button{min-height:60px;font-size:21px}
+.xfly{position:fixed;z-index:40;left:0;top:0;pointer-events:none;will-change:transform}.xfly svg{width:100%;height:100%;display:block}
+.xsay{min-height:44px;background:var(--bg);border:2px solid var(--line);color:var(--ink);font-size:16px;padding:0 16px}
+body[data-view=xmas] .foot{display:none}body[data-view=xmas] .app{padding-bottom:8px}
+@media (min-width:700px){#xmas{gap:20px;height:calc(100dvh - 116px)}.xop svg{max-height:170px}.xpn h2{font-size:36px}.xpn p{font-size:21px}.xdots i{width:24px;height:24px}.xpn{gap:12px}}
+@media (min-width:900px) and (orientation:landscape){#xmas{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:28px;align-items:center;height:calc(100dvh - 112px)}.xst{height:100%}.xop{grid-template-columns:repeat(2,minmax(0,170px));justify-content:center;gap:6px 26px}}
+@media (min-width:900px) and (orientation:landscape) and (min-height:600px){body[data-view=xmas]{overflow:hidden;height:100dvh}body[data-view=xmas] .app{padding-bottom:0}}
+.th-xnight{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='120'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='20' r='3.5'/%3E%3Ccircle cx='92' cy='12' r='2.5'/%3E%3Ccircle cx='130' cy='58' r='4'/%3E%3Ccircle cx='38' cy='88' r='3'/%3E%3Ccircle cx='84' cy='102' r='3.5'/%3E%3C/g%3E%3Cg fill='%23ffd23f'%3E%3Cpath d='M58 40l3 7 7 .6-5.4 4.6 1.8 7-6.4-4-6.4 4 1.8-7-5.4-4.6 7-.6zM116 88l2 5 5 .4-4 3.3 1.3 5-4.3-2.8-4.3 2.8 1.3-5-4-3.3 5-.4z'/%3E%3C/g%3E%3C/svg%3E") #223a7d}
+.hero.th-xnight .hill path:first-child{fill:#2f8a48}.hero.th-xnight .hill path:last-child{fill:#fff}.hero.th-xnight #ptxt{color:#2b4a66!important;text-shadow:none!important}
 /* ---- 급수 ---- */
 .gsel{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}.gsel::-webkit-scrollbar{display:none}
 .gsel button{flex:1 0 auto;min-width:92px;min-height:54px;padding:6px 14px;background:var(--card);border:3px solid var(--line);border-radius:16px;color:var(--ink);font-size:19px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
@@ -1173,8 +1211,8 @@ function renderVoices(){const box=$('vlist');if(!box)return;
   box.querySelectorAll('.vbtn span').forEach((s,i)=>s.textContent=VO[i].name);
   $('vmute').classList.toggle('on',!!S.mute);$('vslow').classList.toggle('on',S.rate==='slow')}
 
-const views=['home','card','write','draw','quiz','mole','dg','catch','room','done'];
-const TT={home:'한자<em>놀이터</em>',card:'변신 <em>카드</em>',write:'획순 <em>따라쓰기</em>',draw:'내가 그린 <em>한자</em>',quiz:'골라 <em>맞히기</em>',dg:'나의 한자 <em>도감</em>',catch:'한자 친구 <em>채집</em>',mole:'두더지 <em>잡기</em>',room:'내 방 <em>꾸미기</em>',done:'잘했어요<em>!</em>'};
+const views=['home','card','write','draw','quiz','mole','dg','catch','room','xmas','done'];
+const TT={home:'한자<em>놀이터</em>',card:'변신 <em>카드</em>',write:'획순 <em>따라쓰기</em>',draw:'내가 그린 <em>한자</em>',quiz:'골라 <em>맞히기</em>',dg:'나의 한자 <em>도감</em>',catch:'한자 친구 <em>채집</em>',mole:'두더지 <em>잡기</em>',room:'내 방 <em>꾸미기</em>',xmas:'트리 <em>꾸미기</em>',done:'잘했어요<em>!</em>'};
 const show=v=>{document.body.dataset.view=v;views.forEach(x=>$(x).hidden=x!==v);$('back').hidden=v==='home';$('ttl').innerHTML=TT[v];window.scrollTo(0,0);if(v==='home')renderHome()};
 
 /* ---------- 홈 ---------- */
@@ -1187,7 +1225,7 @@ function renderHome(){if(typeof renderResume==='function')renderResume();if(type
   $('mpill').innerHTML=`${S.stage+1}단계 <b>「${STG[S.stage][0]}」</b> 한자 놀이`;
   $('dgSum').innerHTML=S.gr.map(k=>{const cs=gChars(k);return `<span>${gBy(k).n} 친구 ${cs.filter(h=>S.caught&&S.caught[h[0]]).length} / ${cs.length}</span>`}).join('');
   if(!$('dg').hidden)renderDogam();
-  renderGoal();renderWordTile();if(!$('home').hidden)checkStages();
+  renderGoal();renderWordTile();renderXm();if(!$('home').hidden)checkStages();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.stage=+b.dataset.s;save();renderHome()});
 $('gsel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=gBy(b.dataset.k);let i=g.a;while(i<g.b-1&&stageChars(i).every(c=>S.write[c]))i++;S.stage=i;save();renderHome();$('tabs').scrollLeft=0;const s=document.querySelector('.tab.sel');if(s)$('tabs').scrollLeft=Math.max(0,s.offsetLeft-60)});
@@ -1611,7 +1649,7 @@ const RESET={
  stage:{t:()=>`${S.stage+1}단계 ${STG[S.stage][0]} 도감을 지울까요?`,s:'이 단계 한자의 채집한 친구, 카드·맞히기·따라쓰기 표시, 두더지 최고 기록이 지워져요.',f:()=>{stageChars(S.stage).forEach(c=>{delete S.card[c];delete S.write[c];if(S.quiz)delete S.quiz[c];if(S.caught)delete S.caught[c]});if(S.moleBest)delete S.moleBest[S.stage];if(S.resume&&S.resume.stage===S.stage)S.resume=null}},
  dogam:{t:()=>'도감 전체를 지울까요? (친구 포함)',s:'채집한 친구 전부와 모든 표시(꺼 둔 급수 포함), 두더지 기록이 지워져요. 젤리와 꾸미기 물건은 남아요.',f:()=>{S.caught={};S.card={};S.write={};S.quiz={};S.miss={};S.words={};S.missW={};S.moleBest={};S.resume=null;S.daily=null;DR={};saveDR()}},
  jelly:{t:()=>`젤리 ${S.jelly}개를 모두 지울까요?`,s:'젤리 병이 비워지고 메달도 잠겨요. 이미 산 꾸미기 물건은 남아요.',f:()=>{S.jelly=0;S.earned=0}},
- all:{t:()=>'모두 처음부터 시작할까요?',s:'도감, 젤리, 꾸미기 물건, 이어하기, 연속 공부 기록이 모두 지워져요. 캐릭터·목소리·하루 공부량 설정은 남아요.',f:()=>{S.card={};S.write={};S.quiz={};S.moleBest={};S.resume=null;S.jelly=0;S.stage=SA()[0];S.daily=null;S.hist=[];S.streak={count:0,last:null};S.earned=0;S.caught={};S.tix=null;S.got=null;S.miss={};S.words={};S.missW={};S.stGift={};S.stGot=0;S.pass={};S.passPaid={};S.cpm=[];S.cpu=[];S.room={wall:'wp0',put:[{i:'win',x:.24,y:.27}],m:{x:.5,y:.9}};renderPass();renderCpe();S.owned=['sky','win','wp0'];S.wear={bg:'sky'};DR={};saveDR();renderMas()}}};
+ all:{t:()=>'모두 처음부터 시작할까요?',s:'도감, 젤리, 꾸미기 물건, 이어하기, 연속 공부 기록이 모두 지워져요. 캐릭터·목소리·하루 공부량 설정은 남아요.',f:()=>{S.card={};S.write={};S.quiz={};S.moleBest={};S.resume=null;S.jelly=0;S.stage=SA()[0];S.daily=null;S.hist=[];S.streak={count:0,last:null};S.earned=0;S.caught={};S.tix=null;S.got=null;S.miss={};S.words={};S.missW={};S.stGift={};S.xm=null;S.stGot=0;S.pass={};S.passPaid={};S.cpm=[];S.cpu=[];S.room={wall:'wp0',put:[{i:'win',x:.24,y:.27}],m:{x:.5,y:.9}};renderPass();renderCpe();S.owned=['sky','win','wp0'];S.wear={bg:'sky'};DR={};saveDR();renderMas()}}};
 let pend=null;
 $('rsBtns').addEventListener('click',e=>{const b=e.target.closest('.pb2');if(!b)return;pend=b.dataset.r;$('cfmT').textContent=RESET[pend].t();$('cfmS').textContent=RESET[pend].s;$('cfm').hidden=false});
 $('cfmNo').addEventListener('click',()=>{$('cfm').hidden=true;pend=null;$('cfmYes').textContent='지우기'});
@@ -1635,7 +1673,7 @@ addEventListener('popstate',e=>{hN=(e.state&&e.state.h)||0;if(hN>=hWant())return
   else if(inField()){showSub('cMap');renderMap()}
   else goHome()});
 /* 켜 둔 채 날짜가 바뀌면 오늘의 공부·티켓 새로고침 */
-let dayK=ymd(new Date());const newDay=()=>{const k=ymd(new Date());if(k===dayK)return;dayK=k;if(curView()==='home')renderHome();else if(curView()==='catch'&&!$('cMap').hidden)renderMap()};
+let dayK=ymd(new Date());const newDay=()=>{const k=ymd(new Date());if(k===dayK)return;dayK=k;if(curView()==='home'){renderMas();renderHome()}else if(curView()==='catch'&&!$('cMap').hidden)renderMap();else if(curView()==='xmas'){if(xmOn()){xStage();xPanel()}else goHome()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});addEventListener('focus',newDay);setInterval(newDay,60000);
 $('dHome').addEventListener('click',()=>{DAILY=null;show('home')});
 $('dWrite').addEventListener('click',()=>{if(DAILY==='card'){DAILY=null;ensureDaily();const n=S.daily.chars.find(x=>!S.daily.done.write[x]);startWrite(n||S.daily.chars[0],S.daily.chars)}else startWrite()});
@@ -1660,7 +1698,7 @@ const MAS=[
 ['whale','고래밥',`<path d="M96 30 q8 -18 18 -14 q-6 10 -14 18 M96 30 q-2 -18 -14 -20 q2 12 10 22" fill="#7cc6f2" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M48 16 q4 -10 8 0 q4 -10 8 0" stroke="#7cc6f2" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 70 Q8 30 60 30 Q112 30 104 74 Q96 108 56 108 Q8 108 8 70Z" fill="#2b8fe0" stroke="${K}" stroke-width="5"/><path d="M14 82 Q56 104 100 82 Q92 104 56 104 Q20 104 14 82Z" fill="#bfe6ff"/>${eyes(40,70,62,8)}${smile(55,80)}${cheek(28,82,76)}`],
 ['bear','곰돌이',`<circle cx="28" cy="32" r="16" fill="#a86b3c" stroke="${K}" stroke-width="4"/><circle cx="92" cy="32" r="16" fill="#a86b3c" stroke="${K}" stroke-width="4"/><circle cx="28" cy="32" r="7" fill="#e3b48a"/><circle cx="92" cy="32" r="7" fill="#e3b48a"/><circle cx="60" cy="70" r="44" fill="#a86b3c" stroke="${K}" stroke-width="5"/><ellipse cx="60" cy="86" rx="20" ry="15" fill="#e3b48a"/>${eyes(44,76,64,7)}<ellipse cx="60" cy="80" rx="7" ry="5" fill="${K}"/>${smile(60,90)}`]];
 const masSvg=id=>{const m=MAS.find(x=>x[0]===id)||MAS.find(x=>x[0]==='penguin');return `<svg viewBox="0 0 120 120" aria-hidden="true">${m[2]}</svg>`};
-function renderMas(){$('mas').innerHTML=dressSvg(S.mascot);const hr=document.querySelector('#home .hero');hr.className='hero'+(S.wear&&S.wear.bg&&S.wear.bg!=='sky'?' th-'+S.wear.bg:'');$('mas').setAttribute('aria-label',`캐릭터 바꾸기 (지금: ${(MAS.find(x=>x[0]===S.mascot)||MAS.find(x=>x[0]==='penguin'))[1]})`)}
+function renderMas(){$('mas').innerHTML=dressSvg(S.mascot);const hr=document.querySelector('#home .hero');hr.className='hero'+(S.wear&&S.wear.bg&&S.wear.bg!=='sky'?' th-'+S.wear.bg:'')+(xmOn()?' xm':'');$('mas').setAttribute('aria-label',`캐릭터 바꾸기 (지금: ${(MAS.find(x=>x[0]===S.mascot)||MAS.find(x=>x[0]==='penguin'))[1]})`)}
 function openPick(){$('mgrid').innerHTML=MAS.map(m=>`<button class="mopt ${m[0]===(S.mascot||'penguin')?'sel':''}" data-m="${m[0]}">${masSvg(m[0])}<span>${m[1]}</span></button>`).join('');$('pick').hidden=false}
 $('mas').addEventListener('click',openPick);
 $('mgrid').addEventListener('click',e=>{const b=e.target.closest('.mopt');if(!b)return;S.mascot=b.dataset.m;S.mascotPicked=true;save();renderMas();$('mgrid').querySelectorAll('.mopt').forEach(x=>x.classList.toggle('sel',x===b));say(`안녕! 나는 ${(MAS.find(x=>x[0]===S.mascot))[1]}야`)});
@@ -1785,9 +1823,9 @@ function itemIcon(it){const s=it[1],o=it[5]||{};
 const SEA={win:['겨울',[12,1,2]],spr:['봄',[3,4,5]],sum:['여름',[6,7,8]],aut:['가을',[9,10,11]]},inSea=s=>SEA[s][1].includes(new Date().getMonth()+1);
 /* 물건 상태: own 내 것 / buy 살 수 있음 / lim 한정 / off 다른 계절 */
 const stOf=it=>{const o=it[5]||{};return S.owned.includes(it[0])?'own':o.k?'lim':o.s&&!inSea(o.s)?'off':'buy'};
-const limTxt=k=>{const n=+k.slice(2);return k.startsWith('st')?[`${n+1}단계 완성`,`${n+1}단계 「${STG[n][0]}」의 한자를 모두 따라 쓰고 맞히면 받아요`]:k.startsWith('sk')?[`${n}번 연속`,`${n}번 연속으로 공부하면 받아요`]:k.startsWith('ps')?[`${gBy(k.slice(2)).n} 합격`,`${gBy(k.slice(2)).n} 시험에 합격하면 받아요`]:[`${gBy(k.slice(2)).n} 우수상`,`${gBy(k.slice(2)).n} 시험에서 우수상을 받으면 받아요`]};
+const limTxt=k=>{const n=+k.slice(2);return k.startsWith('xm')?['크리스마스 선물','12월 24일부터 31일까지, 크리스마스 트리를 꾸미면 받아요']:k.startsWith('st')?[`${n+1}단계 완성`,`${n+1}단계 「${STG[n][0]}」의 한자를 모두 따라 쓰고 맞히면 받아요`]:k.startsWith('sk')?[`${n}번 연속`,`${n}번 연속으로 공부하면 받아요`]:k.startsWith('ps')?[`${gBy(k.slice(2)).n} 합격`,`${gBy(k.slice(2)).n} 시험에 합격하면 받아요`]:[`${gBy(k.slice(2)).n} 우수상`,`${gBy(k.slice(2)).n} 시험에서 우수상을 받으면 받아요`]};
 /* 꺼 둔 급수의 한정 선물은 가게에 안 보임 */
-const kOn=k=>!k||(k.startsWith('st')?sOn(+k.slice(2)):/^p[sb]/.test(k)?gOn(k.slice(2)):true);
+const kOn=k=>!k||(k.startsWith('xm')?xmOn():k.startsWith('st')?sOn(+k.slice(2)):/^p[sb]/.test(k)?gOn(k.slice(2)):true);
 const TABS=[['head','머리'],['face','얼굴'],['body','몸'],['bg','배경'],['room','방'],['cp','쿠폰']];
 function renderShop(){$('shopJ').textContent=S.jelly;
   $('stabs').innerHTML=TABS.map(([k,l])=>`<button class="${shopTab===k?'on':''}" data-k="${k}">${l}</button>`).join('');
@@ -2665,6 +2703,77 @@ $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('rAway').addEventListener('click',()=>{S.room.put=S.room.put.filter(p=>p.i!==rSel);rSel=null;save();renderRoom()});
 $('rDress').addEventListener('click',()=>openShop('head'));
 
+/* ---------- 크리스마스 이벤트: 12월 24~31일, 하루에 장식 5개 → 선물 1개, 모두 3번 ---------- */
+ITEMS.push(
+['antler','head','루돌프 뿔',0,`${[-1,1].map(d=>`<g transform="scale(${d} 1)"><path d="M14 2 Q18 -22 30 -40 M20 -14 Q32 -14 38 -24 M25 -28 Q20 -36 16 -40" fill="none" stroke="${KK}" stroke-width="13" stroke-linecap="round"/><path d="M14 2 Q18 -22 30 -40 M20 -14 Q32 -14 38 -24 M25 -28 Q20 -36 16 -40" fill="none" stroke="#b5763e" stroke-width="7" stroke-linecap="round"/></g>`).join('')}<path d="M-30 6 Q0 -10 30 6" fill="none" stroke="${KK}" stroke-width="12" stroke-linecap="round"/><path d="M-30 6 Q0 -10 30 6" fill="none" stroke="#e0384a" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="1" r="6.5" fill="#ffd23f" ${st2}/>`,{k:'xm1'}],
+['rnose','face','루돌프 빨간 코',0,`<circle cx="0" cy="14" r="10" fill="#f0283f" ${st3}/><ellipse cx="-3.4" cy="10.5" rx="3.2" ry="2.4" fill="#fff"/>`,{k:'xm1'}],
+['xnight','bg','크리스마스 밤',0,'#223a7d',{k:'xm3'}]);
+R('fireplace','벽난로',0,'0 0 190 160',30,`<rect x="22" y="34" width="146" height="118" fill="#c8553d" ${st3}/><path d="M22 58 H168 M22 82 H168 M22 106 H168 M22 130 H168 M60 34 V58 M108 34 V58 M150 34 V58 M36 58 V82 M156 58 V82 M34 106 V130 M158 106 V130" stroke="#8f3524" stroke-width="3"/><path d="M52 152 V104 Q52 76 95 76 Q138 76 138 104 V152Z" fill="#3a2119" ${st3}/><path d="M95 92 Q122 116 116 134 Q110 148 95 148 Q80 148 74 134 Q70 120 84 112 Q86 120 91 120 Q88 104 95 92Z" fill="#ff7a1a" ${st2}/><path d="M96 116 Q108 128 104 138 Q101 146 95 146 Q88 146 86 138 Q85 130 91 126 Q94 124 96 116Z" fill="#ffd23f"/><path d="M68 150 L122 142 M68 142 L122 150" stroke="${KK}" stroke-width="11" stroke-linecap="round"/><path d="M68 150 L122 142 M68 142 L122 150" stroke="#a86b3c" stroke-width="6" stroke-linecap="round"/><rect x="8" y="18" width="174" height="18" rx="5" fill="#a86b3c" ${st3}/>${[[34,'#e0384a'],[132,'#2f9e48']].map(([x,c])=>`<path d="M${x} 42 H${x+18} V68 L${x+28} 72 Q${x+34} 86 ${x+20} 86 H${x+6} Q${x} 84 ${x} 76Z" fill="${c}" ${st2}/><rect x="${x-3}" y="36" width="24" height="10" rx="4" fill="#fff" ${st2}/>`).join('')}${[70,95,120].map(x=>`<rect x="${x-4}" y="8" width="8" height="11" fill="#fff" ${st2}/><ellipse cx="${x}" cy="4" rx="2.8" ry="3.8" fill="#ffb627"/>`).join('')}`,{k:'xm2'});
+IB.antler='-48 -50 96 64';IB.rnose='-22 -8 44 44';
+const XQ=[
+ [['木','트리는 커다란 나무예요!'],['白','하얀 눈이 펑펑 내려요!'],['月','밤하늘에 달님이 떴어요!'],['門','산타 할아버지는 어느 문으로 올까요?'],['靑','트리는 겨울에도 푸른색이에요!']],
+ [['日','오늘은 두근두근 신나는 날이에요!'],['火','촛불이 따뜻하게 빛나요!'],['父','아버지, 고마워요!'],['母','어머니, 사랑해요!'],['大','제일 커다란 선물은 무엇일까요?']],
+ [['外','창문 바깥에 눈사람이 있어요!'],['山','산이 하얀 눈 모자를 썼어요!'],['北','산타 할아버지는 북쪽 나라에 살아요!'],['人','눈사람도 사람처럼 웃어요!'],['年','이제 곧 새해가 와요!']]];
+const XH=[[[160,108],[108,200],[212,200],[115,302],[205,302]],[[186,154],[160,200],[94,248],[226,248],[160,302]],[[134,154],[138,248],[182,248],[70,302],[250,302]]];
+const XC=['#e0384a','#ffb627','#2b8fe0','#9b59d0','#ff7aa8'],XG=[['antler','rnose'],['fireplace'],['xnight']];
+function xmOn(){const d=new Date();return d.getMonth()===11&&d.getDate()>=24}
+/* n=연 선물 수, k=지금 단 장식 수, d=마지막으로 다 단 날, w=선물 여는 중 */
+const xs=()=>{const y=new Date().getFullYear();if(!S.xm||S.xm.y!==y)S.xm={y,n:0,k:0,d:null,w:0,c:[]};if(!Array.isArray(S.xm.c))S.xm.c=[];return S.xm};
+const xSt=()=>{const x=xs();return x.w?'gift':x.n>=3?'all':x.d===ymd(new Date())?'rest':'play'};
+const xCol=i=>XC[xs().c[i]??i%5];/* 단 장식의 색은 고른 색 그대로 */
+const xLast=()=>new Date().getDate()===31;
+const ball=(c,col)=>`<circle cy="-19" r="4" fill="none" stroke="${KK}" stroke-width="2.4"/><rect x="-6" y="-19" width="12" height="7" rx="2" fill="#ffd23f" stroke="${KK}" stroke-width="2.2"/><circle cy="4" r="19" fill="${col}" stroke="${KK}" stroke-width="2.6"/><circle cy="4" r="13.6" fill="#fffdf5"/><path d="M-14.5 -1 Q-13 -8 -7 -11.6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".9"/><text y="11.2" font-size="20" text-anchor="middle" fill="${KK}" font-family="'Noto Serif KR',serif" font-weight="700">${c}</text>`;
+const XTREE=`<path d="M160 176 L298 330 Q264 354 229 339 Q194 360 160 343 Q126 360 91 339 Q56 354 22 330Z" fill="#23803d" ${st3}/><path d="M160 106 L262 232 Q234 252 206 239 Q182 256 160 243 Q138 256 114 239 Q86 252 58 232Z" fill="#2f9e4c" ${st3}/><path d="M160 34 L224 138 Q200 154 181 143 Q160 156 139 143 Q120 154 96 138Z" fill="#43b862" ${st3}/><path d="M298 330 Q264 354 229 339 Q246 334 262 330 Q280 332 290 322Z M22 330 Q56 354 91 339 Q74 334 58 330 Q40 332 30 322Z M262 232 Q234 252 206 239 Q222 234 234 230 Q248 232 254 223Z M58 232 Q86 252 114 239 Q98 234 86 230 Q72 232 66 223Z M224 138 Q200 154 181 143 Q194 138 202 135 Q214 137 218 129Z M96 138 Q120 154 139 143 Q126 138 118 135 Q106 137 102 129Z" fill="#fff"/>`;
+const XBULB=[[126,122],[146,128],[174,128],[194,122],[92,222],[122,226],[160,228],[198,226],[228,222],[52,322],[92,326],[137,329],[183,329],[228,326],[268,322]];
+const XPOT=`<rect x="144" y="336" width="32" height="38" fill="#8a5a2b" ${st3}/><path d="M112 366 H208 L198 408 H122Z" fill="#c9283a" ${st3}/><rect x="106" y="360" width="108" height="14" rx="6" fill="#ffd23f" ${st3}/>`;
+const star5=(x,y,s)=>`<path d="${STAR}" transform="translate(${x} ${y}) scale(${s})" class="star" stroke="${KK}" stroke-width="1.4" stroke-linejoin="round"/>`;
+/* 홈에 놓는 작은 트리 */
+const miniTree=()=>{const x=xs(),n=x.n*5+x.k,lit=x.w||x.n>0;return `<svg viewBox="16 0 288 414" aria-hidden="true" class="xt ${lit?'lit':''}">${XPOT}${XTREE}${XH.flat().slice(0,Math.max(n,0)).map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="15" fill="${xCol(i)}" ${st3}/>`).join('')}${n<5?XBULB.map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="6" fill="${XC[i%5]}"/>`).join(''):''}${star5(160,30,2.6)}</svg>`};
+const flakes=(n,h,s=1)=>Array.from({length:n},(_,i)=>{const z=(4+(i*7)%6)*s;return `<i class="fl2" style="left:${(i*37+9)%98}%;width:${z}px;height:${z}px;--h:${h}px;animation-duration:${7+(i*5)%6}s;animation-delay:-${(i*2.3)%9}s"></i>`}).join('');
+const xGar=()=>{const p=[];for(let i=0;i<15;i++)p.push([i*80+40,20]);return `<svg class="gar" viewBox="0 0 1200 38" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0 ${p.map(([x])=>`Q${x} 26 ${x+40} 0`).join(' ')}" fill="none" stroke="#1d3a2a" stroke-width="3"/>${[0,1].map(k=>`<g class="tw${k+1}">${Array.from({length:15},(_,i)=>[[i*80+20,10],[i*80+40,14],[i*80+60,10]]).flat().filter((_,i)=>i%2===k).map(([x,y],i)=>`<ellipse cx="${x}" cy="${y+8}" rx="5.5" ry="8" fill="${XC[(i*2+k)%5]}"/>`).join('')}</g>`).join('')}</svg>`};
+function renderXm(){const on=xmOn(),h=document.querySelector('#home .hero');h.classList.toggle('xm',on);$('xBar').hidden=!on;$('xHero').hidden=!on;let d=h.querySelector('.xdeco');
+  if(!on){if(d)d.remove();$('xBar').innerHTML=$('xHero').innerHTML='';if(curView()==='xmas')goHome();return}
+  if(!d){d=document.createElement('div');d.className='xdeco';d.innerHTML=xGar()+flakes(14,300);h.insertBefore(d,h.querySelector('.t'))}
+  const st=xSt(),x=xs(),t={play:[x.k?`장식 ${5-x.k}개만 더 달면 선물이 열려요!`:'한자 장식 5개를 달면 선물이 열려요!','꾸미기 ▸','트리 꾸미기'],gift:['선물이 기다리고 있어요!','열기 ▸','선물 열기!'],rest:[xLast()?'예쁜 트리를 구경해 봐요':'오늘 장식을 다 달았어요. 내일 또 달아요!','보기 ▸','트리 구경하기'],all:['트리를 완성했어요! 구경하러 와요','보기 ▸','트리 완성!']}[st];
+  $('xBar').innerHTML=`${miniTree()}<span><b>크리스마스 트리 꾸미기</b><small>${t[0]}</small></span><em>${t[1]}</em>`;
+  $('xHero').innerHTML=`${miniTree()}<span>${t[2]}</span>`;$('xHero').setAttribute('aria-label','크리스마스 '+t[2]);
+  [$('xBar'),$('xHero')].forEach(b=>b.querySelector('svg').classList.toggle('xwig',st==='play'||st==='gift'))}
+let xBusy=false,xMiss=0,xCh=null;
+const xName=c=>`${info(c)[1]} ${info(c)[2]}`;
+const xGift=(i,x,open,hop)=>`<g class="xgb ${hop?'hop':''}" ${hop?'role="button" aria-label="선물 열기"':''} transform="translate(${x} 410)"><g class="gi2"><rect x="-19" y="-32" width="38" height="32" fill="${XC[[0,2,3][i]]}" ${st3}/><path d="M0 -32 V0" stroke="#ffe14a" stroke-width="7"/>${open?`<path d="M-13 -34 L-7 -46 M0 -36 V-52 M13 -34 L7 -46" stroke="#ffe14a" stroke-width="4" stroke-linecap="round"/><g transform="translate(20 -40) rotate(38)"><rect x="-22" y="-5" width="44" height="10" rx="3" fill="${XC[[0,2,3][i]]}" ${st3}/></g>`:`<rect x="-22" y="-39" width="44" height="11" rx="3" fill="${XC[[0,2,3][i]]}" ${st3}/><path d="M0 -40 Q-16 -56 -17 -45 Q-16 -38 0 -40 Q16 -56 17 -45 Q16 -38 0 -40Z" fill="#ffe14a" ${st2}/>`}</g></g>`;
+const xWear=()=>S.wear.head?S.wear:Object.assign({},S.wear,{head:'santa'});
+function xStage(){const x=xs(),st=xSt(),n=x.n*5+(x.w?5:st==='play'?x.k:0),lit=!!x.w||x.n>0,hk=XH.flat(),qs2=XQ.flat();
+  $('xst').innerHTML=`${flakes(12,820,1.2)}<svg viewBox="-44 0 408 424" preserveAspectRatio="xMidYMax meet"><g class="xt ${lit?'lit':''}"><circle class="halo" cx="160" cy="34" r="58" fill="url(#xhalo)"/><ellipse cx="160" cy="410" rx="150" ry="13" fill="#c9dcf2"/>${XPOT}${XTREE}<path d="M112 116 Q160 142 208 116 M80 214 Q160 244 240 214 M42 314 Q160 346 278 314" fill="none" stroke="#ffe9a8" stroke-width="2"/><g class="lt">${[0,1].map(k=>`<g class="${lit?'tw'+(k+1):''}">${XBULB.filter((_,i)=>i%2===k).map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="5" fill="${XC[(i*2+k)%5]}" stroke="${KK}" stroke-width="1.6"/>`).join('')}</g>`).join('')}</g>${star5(160,32,2.5)}</g><g id="xorn">${qs2.slice(0,n).map(([c],i)=>xOrn(c,i,hk[i])).join('')}</g>${[0,1,2].map(i=>xGift(i,[-18,30,78][i],i<x.n,!!x.w&&i===x.n)).join('')}<g class="xmc" id="xmc" transform="translate(262 312)"><g class="mi">${dressSvg(S.mascot,xWear()).replace('<svg ','<svg width="94" height="111" ')}</g></g><defs><radialGradient id="xhalo"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe14a" stop-opacity=".4"/><stop offset="1" stop-color="#ffe14a" stop-opacity="0"/></radialGradient></defs></svg>`}
+const xOrn=(c,i,[a,b],pop)=>`<g class="orn ${pop?'pop':''}" data-c="${c}" role="button" aria-label="${xName(c)}" transform="translate(${a} ${b})"><circle cy="2" r="24" fill="transparent"/><g class="oi">${ball(c,xCol(i))}</g></g>`;
+function xAsk(){const [c,t]=XQ[xs().n][xs().k];say(`${t} ${xName(c)} 장식을 찾아 보세요`)}
+function xPanel(){const x=xs(),st=xSt(),p=$('xpn');xBusy=false;xMiss=0;
+  if(st==='play'){const [c,t]=XQ[x.n][x.k],bad=shuffle(gChars('8').map(h=>h[0]).filter(k=>k!==c&&info(k)[2]!==info(c)[2])).slice(0,3);xCh=shuffle([c,...bad]);
+    p.innerHTML=`<div class="xdots" aria-label="장식 5개 중 ${x.k}개">${[0,1,2,3,4].map(i=>`<i class="${i<x.k?'on':''}"></i>`).join('')}</div><p>${t}</p><h2><em>「${xName(c)}」</em> 장식을 찾아요!</h2><div class="xop" id="xop">${xCh.map((k,i)=>`<button data-c="${k}" data-k="${(x.k+i)%5}" aria-label="한자 ${i+1}"><svg viewBox="-24 -26 48 52" aria-hidden="true">${ball(k,XC[(x.k+i)%5])}</svg></button>`).join('')}</div><button class="xsay" data-x="say">🔊 다시 듣기</button>`;return}
+  if(st==='gift'){p.innerHTML=`<h2>트리에 불이 켜졌어요!</h2><p>트리 아래에 선물이 도착했어요</p><div class="xacts"><button class="b-ok" data-x="open" style="background:#d8283c">🎁 선물 열기</button></div>`;return}
+  const wearR=S.wear.head==='antler'&&S.wear.face==='rnose',act=x.n===1?(wearR?null:['rud','🦌 루돌프로 변신!']):x.n===2?['room',S.room.put.some(q=>q.i==='fireplace')?'🔥 벽난로 보러 가기':'🔥 내 방에 벽난로 놓기']:S.wear.bg==='xnight'?null:['bg','🌙 크리스마스 밤으로 바꾸기'];
+  p.innerHTML=`<h2>${new Date().getDate()<26?'메리 크리스마스!':st==='all'?'트리 완성!':'정말 예뻐요!'}</h2><p>${st==='all'?'장식 15개를 모두 달았어요. 정말 멋져요!':xLast()?'새해에도 즐겁게 만나요!':`오늘 장식은 다 달았어요. 내일 또 5개를 달 수 있어요!`}</p><p style="font-size:16px">장식을 톡 누르면 이름을 들려줘요</p><div class="xacts">${act?`<button class="b-ok" data-x="${act[0]}">${act[1]}</button>`:''}<button class="b-again" data-x="home">처음으로</button></div>`}
+function openXm(){if(!xmOn())return;show('xmas');xStage();xPanel();const st=xSt();if(st==='play')xAsk();else say(st==='gift'?'선물이 도착했어요!':'메리 크리스마스!')}
+const xCheer=()=>{const m=$('xmc');if(!m)return;m.classList.remove('hop');void m.getBoundingClientRect();m.classList.add('hop')};
+function xHang(btn,c){const x=xs(),i=x.n*5+x.k,h=XH.flat()[i],sv=document.querySelector('#xst>svg');x.c[i]=+btn.dataset.k;x.k++;if(x.k>=5){x.w=1;x.d=ymd(new Date())}save();say(`딩동댕! ${xName(c)}`);
+  let fin=false;const done=()=>{if(fin)return;fin=true;fl.remove();if(curView()!=='xmas')return;$('xorn').insertAdjacentHTML('beforeend',xOrn(c,i,h,true));xCheer();
+    if(x.w)setTimeout(()=>{if(curView()!=='xmas'||xSt()!=='gift')return;xStage();xPanel();xCheer();say('트리에 불이 켜졌어요! 선물을 열어 봐요')},1100);else setTimeout(()=>{if(curView()!=='xmas'||xSt()!=='play')return;xPanel();xAsk()},1100)};
+  const r=btn.querySelector('svg').getBoundingClientRect(),m=sv.getScreenCTM(),q=new DOMPoint(h[0],h[1]).matrixTransform(m),fl=document.createElement('div'),u=Math.min(r.width/48,r.height/52),W=48*u,Hh=52*u;fl.className='xfly';fl.style.width=W+'px';fl.style.height=Hh+'px';fl.innerHTML=btn.querySelector('svg').outerHTML;document.body.appendChild(fl);btn.classList.add('xgone');
+  const x0=r.left+(r.width-W)/2,y0=r.top+(r.height-Hh)/2,k=m.a/u,x1=q.x-W*k/2,y1=q.y-Hh*k/2;fl.style.transformOrigin='0 0';
+  if(!fl.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+  fl.animate([{transform:`translate3d(${x0}px,${y0}px,0) scale(1)`},{transform:`translate3d(${(x0+x1)/2}px,${Math.min(y0,y1)-40}px,0) scale(${(1+k)/2})`,offset:.55},{transform:`translate3d(${x1}px,${y1}px,0) scale(${k})`}],{duration:750,easing:'ease-in-out',fill:'both'}).onfinish=done;setTimeout(done,1200)}
+function xOpen(){const x=xs();if(!x.w)return;const i=Math.min(2,x.n);x.w=0;x.k=0;x.n=i+1;const its=XG[i].map(giveI);its.push(giveJ(3));save();xStage();xPanel();
+  gift({t:'메리 크리스마스!',m:['루돌프 뿔과 빨간 코를 받았어요. 친구에게 씌워 봐요!','따뜻한 벽난로를 받았어요. 내 방에 놓아 봐요!','크리스마스 밤 배경을 받았어요. 트리를 모두 완성했어요!'][i],items:its,say:`메리 크리스마스! ${['루돌프 뿔과 빨간 코를','벽난로를','크리스마스 밤 배경을'][i]} 받았어요`})}
+$('xBar').addEventListener('click',openXm);$('xHero').addEventListener('click',openXm);
+$('xst').addEventListener('click',e=>{if(e.target.closest('.xgb.hop')){xOpen();return}const o=e.target.closest('.orn');if(o){o.classList.remove('pop','xsw');void o.getBoundingClientRect();o.classList.add('xsw');if(!xBusy)say(xName(o.dataset.c));return}if(e.target.closest('.xmc')){xCheer();say('메리 크리스마스!')}});
+$('xpn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.x;
+  if(a==='say'){xAsk();return}if(a==='open'){xOpen();return}if(a==='home'){goHome();return}
+  if(a==='rud'){S.wear.head='antler';S.wear.face='rnose';save();renderMas();xStage();xPanel();xCheer();say('루돌프로 변신!');return}
+  if(a==='room'){placeItem('fireplace');openRoom();return}
+  if(a==='bg'){S.wear.bg='xnight';save();renderMas();goHome();return}
+  if(xBusy||!b.dataset.c||b.classList.contains('xno'))return;const c=XQ[xs().n][xs().k][0],k=b.dataset.c;
+  if(k===c){xBusy=true;xHang(b,c);return}
+  b.classList.add('xno');xMiss++;say(`그건 ${xName(k)}. 다시 찾아볼까요?`);if(xMiss>=2){const g=$('xop').querySelector(`[data-c="${c}"]`);if(g)g.classList.add('xtip')}});
+
 /* ---------- 기록 백업·복원 ---------- */
 const bkData=draw=>JSON.stringify({app:'hanja-dogam',v:1,at:new Date().toISOString(),s:S,dr:draw?DR:undefined});
 const b64=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(o)},unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
@@ -2683,7 +2792,7 @@ function cleanState(o){if(!o||typeof o!=='object')return null;const D=/^\d{4}-\d
     hist:ar(o.hist).filter(x=>D.test(x)),streak:{count:num(ob(o.streak).count,0),last:D.test(ob(o.streak).last)?o.streak.last:null},stGot:num(o.stGot,0),stGift:mp(o.stGift,k=>/^\d{1,2}$/.test(k)&&+k<STG.length,()=>1),moleBest:mp(o.moleBest,k=>/^\d{1,2}$/.test(k)&&+k<STG.length,v=>num(v,0,999)),
     pass:mp(o.pass,k=>!!gBy(k),v=>({best:!!ob(v).best,d:dt(ob(v).d)})),passPaid:mp(o.passPaid,k=>!!gBy(k),()=>1),cps:ar(o.cps).slice(0,6).map(c=>({n:txt(ob(c).n,24),p:num(ob(c).p,20,300)||20})),cpm:ar(o.cpm).slice(0,60).map(c=>({n:txt(ob(c).n,24),k:num(ob(c).k,0,9),d:dt(ob(c).d)})),cpu:ar(o.cpu).slice(0,20).map(c=>({n:txt(ob(c).n,24),d:dt(ob(c).d)})),
     room:{wall:isI(ob(o.room).wall)&&item(o.room.wall)[1]==='wall'?o.room.wall:'wp0',put:ar(ob(o.room).put).filter(q=>q&&isI(q.i)&&item(q.i)[1]==='room').map(q=>({i:q.i,x:frac(q.x,.5),y:frac(q.y,.8)})),m:{x:frac(ob(ob(o.room).m).x,.5),y:frac(ob(ob(o.room).m).y,.9)}},
-    nums:o.nums!==false,mute:!!o.mute,rate:o.rate==='slow'?'slow':'mid',dgGrade:gBy(o.dgGrade)?o.dgGrade:'8'};
+    xm:ob(o.xm).y?{y:num(o.xm.y,0,9999),n:num(o.xm.n,0,3),k:num(o.xm.k,0,o.xm.w?5:4),d:D.test(o.xm.d)?o.xm.d:null,w:o.xm.w&&num(o.xm.n,0,3)<3?1:0,c:ar(o.xm.c).slice(0,15).map(v=>num(v,0,4))}:null,nums:o.nums!==false,mute:!!o.mute,rate:o.rate==='slow'?'slow':'mid',dgGrade:gBy(o.dgGrade)?o.dgGrade:'8'};
   Object.keys(n.wear).forEach(k=>{if(!isI(n.wear[k])||item(n.wear[k])[1]!==k)delete n.wear[k]});if(!n.wear.bg)n.wear.bg='sky';if(!n.cps.length)delete n.cps;
   if(typeof o.voice==='string')n.voice=o.voice.slice(0,120);if(/^#[0-9a-f]{6}$/i.test(o.pen))n.pen=o.pen;if(D.test(o.bk))n.bk=o.bk;return n}
 let bkNew=null;
