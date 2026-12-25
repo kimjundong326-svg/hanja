@@ -1,4 +1,4 @@
-const V='hanja-v39',F='hanja-font';
+const V='hanja-v40',F='hanja-font';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('hanja-')&&k!==V&&k!==F).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

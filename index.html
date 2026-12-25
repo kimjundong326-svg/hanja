@@ -230,7 +230,9 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
         <div class="prow"><span>공부 요일</span><div class="seg" id="planD"></div></div>
         <p style="font-size:13px;color:var(--soft);margin:4px 0 12px">바꾼 내용은 오늘 공부를 아직 시작하지 않았으면 바로, 시작했으면 내일부터 적용돼요.</p>
       </div>
-      <div class="pbox"><b>놀이 시간과 새 한자</b><p>한자 친구 채집, 두더지 잡기, 내 방 꾸미기를 합친 하루 시간이에요. 공부 요일에는 오늘의 공부를 마쳐야 열리고, 하던 판은 마치고 끝나요.</p>
+      <div class="pbox"><b>공부 먼저, 놀이 시간</b><p>'공부 먼저'를 켜면 오늘의 공부를 마치기 전에는 다른 학습·놀이·꾸미기·도감이 모두 잠겨요. 마치면 학습은 계속 할 수 있고, 놀이(채집·두더지·방 꾸미기)는 정한 시간까지만 열려요. 하던 판은 마치고 끝나요.</p>
+        <div class="prow"><span>공부 먼저</span><div class="seg" id="sfSeg"></div></div>
+        <div class="plst" id="sfSt" style="margin-bottom:12px"><span id="sfUse"></span><button id="sfOpen"></button></div>
         <div class="prow"><span>놀이 시간</span><div class="seg" id="plSeg"></div></div>
         <div class="plst" id="plSt"><span id="plUse"></span><button id="plMore">오늘만 5분 더</button></div>
         <div class="prow" style="margin-top:12px"><span>새 한자 쓰기</span><div class="seg" id="ncSeg"></div></div>
@@ -754,6 +756,10 @@ body[data-view=room] .foot{display:none}
 /* ---- 놀이 시간 ---- */
 #plLine{display:flex;align-items:center;gap:8px;font-family:Jua;font-size:17px;line-height:1.3;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:9px 14px;margin:0 0 12px;text-wrap:pretty}#plLine[hidden]{display:none}#plLine svg{flex:none;width:28px;height:28px}
 .mode[data-lk]{position:relative}.mode[data-lk] .art{opacity:.45}.mode[data-lk]::after{content:attr(data-lk);position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#3b2a20;border:3px solid var(--k);border-radius:99px;font-family:Jua;font-size:15px;line-height:1;padding:7px 12px;white-space:nowrap}.mode[data-lk] .go{visibility:hidden}
+[data-lk="🔒"].mode::after{font-size:19px;padding:5px 11px}.mode[data-lk="🔒"] .art{opacity:.38}
+.dgBtn[data-lk]{position:relative;opacity:.6}.dgBtn[data-lk] .go3{visibility:hidden}.dgBtn[data-lk]::after{content:attr(data-lk);position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;background:#fff;border:3px solid var(--k);border-radius:99px;padding:3px 9px}
+.dressBtn.plk{opacity:.55}.xhero.plk svg,.xbar.plk svg{opacity:.55}.xhero.plk span,.xbar.plk{background:#6d6a78}
+#dayMas svg{display:block;width:100%;height:100%}
 #plBar{position:absolute;left:18px;right:18px;bottom:-5px;height:8px;border-radius:9px;background:linear-gradient(90deg,#ffd97a,#8fb4f0 70%,#2f4a8f);pointer-events:none;z-index:3}#plBar[hidden]{display:none}#plBar svg{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px}#plBar .mn{left:100%}#plBar .sn{left:0;transition:left 1s linear}
 #plYawn{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));width:min(440px,calc(100vw - 20px));transform:translate3d(-50%,-130%,0);transition:transform .4s ease-out;visibility:hidden;display:flex;align-items:center;gap:10px;background:#24407e;color:#fff;border:4px solid var(--k);border-radius:22px;padding:6px 16px 6px 8px;font-family:Jua;font-size:18px;line-height:1.25;pointer-events:none;text-wrap:balance}#plYawn.on{transform:translate3d(-50%,0,0);visibility:visible}#plYawn svg{flex:none;width:52px;height:62px}
 .plNight{position:relative;aspect-ratio:400/190;border:4px solid var(--k);border-radius:22px;overflow:hidden;background:linear-gradient(#1b2c62,#4a6db8);margin:6px 0 12px}.plNight.day{background:linear-gradient(#9fdcff,#e6f7ff)}.plNight>svg{position:absolute;inset:0;width:100%;height:100%}.plZ{animation:plz 2.6s ease-in-out infinite}.plZ:nth-child(2){animation-delay:.5s}.plZ:nth-child(3){animation-delay:1s}@keyframes plz{0%,100%{opacity:.25}50%{opacity:1}}
@@ -1234,7 +1240,7 @@ function renderVoices(){const box=$('vlist');if(!box)return;
 
 const views=['home','card','write','draw','quiz','mole','dg','catch','room','xmas','done'];
 const TT={home:'한자<em>놀이터</em>',card:'변신 <em>카드</em>',write:'획순 <em>따라쓰기</em>',draw:'내가 그린 <em>한자</em>',quiz:'골라 <em>맞히기</em>',dg:'나의 한자 <em>도감</em>',catch:'한자 친구 <em>채집</em>',mole:'두더지 <em>잡기</em>',room:'내 방 <em>꾸미기</em>',xmas:'트리 <em>꾸미기</em>',done:'잘했어요<em>!</em>'};
-const show=v=>{plSave();document.body.dataset.view=v;views.forEach(x=>$(x).hidden=x!==v);$('back').hidden=v==='home';$('ttl').innerHTML=TT[v];window.scrollTo(0,0);if(v==='home')renderHome();else plBarUp()};
+const show=v=>{plSave();document.body.dataset.view=v;views.forEach(x=>$(x).hidden=x!==v);$('back').hidden=v==='home';$('ttl').innerHTML=TT[v];window.scrollTo(0,0);if(v==='home'){renderHome();setTimeout(()=>{if(curView()==='home'&&!openOv())checkDaily()},60)}else plBarUp()};
 
 /* ---------- 홈 ---------- */
 function renderHome(){if(typeof renderResume==='function')renderResume();if(typeof renderCatchTile==='function')renderCatchTile();if(typeof renderToday==='function')renderToday();
@@ -1478,9 +1484,9 @@ $('today').addEventListener('click',e=>{const b=e.target.closest('.task');if(!b)
 function keeps(last,today){if(!last)return false;const d=new Date(last+'T00:00:00');for(let i=0;i<60;i++){d.setDate(d.getDate()+1);if(ymd(d)>=today)return true;if(isSch(d))return false}return false}
 const streakNow=()=>S.streak.last&&(S.streak.last>=ymd(new Date())||keeps(S.streak.last,ymd(new Date())))?S.streak.count:0;
 function checkDaily(){const {d,card,write,review}=dState();if(!(card&&write&&review)||d.rewarded)return;
-  d.rewarded=true;if(typeof tixToday==='function'){tixToday();S.tix.bonus+=3}S.jelly+=2;S.earned=(S.earned||0)+2;if(S.streak.last!==d.date)S.streak.count=keeps(S.streak.last,d.date)?S.streak.count+1:1;S.streak.last=d.date;
+  const lk=(S.sf==='all'||(S.sf==='days'&&isSch(new Date())))&&!pl().o;d.rewarded=true;if(typeof tixToday==='function'){tixToday();S.tix.bonus+=3}S.jelly+=2;S.earned=(S.earned||0)+2;if(S.streak.last!==d.date)S.streak.count=keeps(S.streak.last,d.date)?S.streak.count+1:1;S.streak.last=d.date;
   if(!S.hist.includes(d.date))S.hist.push(d.date);S.hist=S.hist.slice(-120);checkStreak();save();$('jn').textContent=S.jelly;
-  $('dayMas').innerHTML=dressSvg(S.mascot);$('dayMsg').textContent=`보너스 젤리 2개! 🔥 ${S.streak.count}번 연속 공부했어요`;$('daySub').textContent=`오늘 배운 한자: ${d.chars.join(' ')}`;const po=S.plm&&isSch(new Date())&&!plOver();if(po)$('daySub').innerHTML+=`<br><b class="jua" style="color:#2f9e48;font-size:18px">놀이 시간 ${plMin()}분이 열렸어요!</b>`;$('dayOv').hidden=false;say(`오늘 공부 끝! 정말 잘했어요${po?'. 놀이 시간이 열렸어요':''}`);renderHome()}
+  $('dayMas').innerHTML=dressSvg(S.mascot);$('dayMsg').textContent=`보너스 젤리 2개! 🔥 ${S.streak.count}번 연속 공부했어요`;$('daySub').textContent=`오늘 배운 한자: ${d.chars.join(' ')}`;const po=lk?(S.plm&&!plOver()?`놀이 시간 ${plMin()}분이 열렸어요!<br>다른 공부도 할 수 있어요`:S.plm?'다른 공부도 할 수 있어요':'이제 모두 열렸어요!'):'';if(po)$('daySub').innerHTML+=`<br><b class="jua" style="color:#2f9e48;font-size:18px">${po}</b>`;$('dayOv').hidden=false;say(`오늘 공부 끝! 정말 잘했어요${lk?'. 이제 모두 열렸어요':''}`);renderHome()}
 $('dayClose').addEventListener('click',()=>{$('dayOv').hidden=true;goHome();flushGift()});
 /* 부모님 메뉴: 하루 공부량 */
 function renderPlan(){
@@ -2725,18 +2731,23 @@ $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('rAway').addEventListener('click',()=>{S.room.put=S.room.put.filter(p=>p.i!==rSel);rSel=null;save();renderRoom()});
 $('rDress').addEventListener('click',()=>openShop('head'));
 
-/* ---------- 놀이 시간: 채집·두더지·방 꾸미기를 합쳐 하루 N분. 공부 요일에는 오늘의 공부를 마쳐야 열림 ---------- */
+/* ---------- 공부 먼저·놀이 시간: 오늘의 공부를 마치기 전에는 다른 학습과 놀이가 모두 잠김. 마치면 학습은 계속 열려 있고, 놀이(채집·두더지·방 꾸미기)는 합쳐 하루 N분 ---------- */
 const PLV=['catch','mole','room'],PLSUN=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1v5M16 26v5M1 16h5M26 16h5M5.4 5.4l3.5 3.5M23.1 23.1l3.5 3.5M5.4 26.6l3.5-3.5M23.1 8.9l3.5-3.5" stroke="#3b2a20" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="8.5" fill="#ffc21a" stroke="#3b2a20" stroke-width="2.5"/></svg>`,PLMOON=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 3 A13.5 13.5 0 1 0 29 21 A11 11 0 0 1 20 3Z" fill="#ffe58a" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 if(![0,5,10,15].includes(S.plm))S.plm=10;
-/* d=날짜, u=논 시간(초), x=오늘만 더 준 분, w=졸리다고 알렸는지 */
-function pl(){const k=ymd(new Date());if(!S.pl||S.pl.d!==k)S.pl={d:k,u:0,x:0,w:0};return S.pl}
+if(!['days','all','off'].includes(S.sf))S.sf='days';/* 공부 먼저: 공부 요일에만·매일·끄기 */
+/* d=날짜, u=논 시간(초), x=오늘만 더 준 분, w=졸리다고 알렸는지, o=부모님이 오늘은 그냥 열어 줌 */
+function pl(){const k=ymd(new Date());if(!S.pl||S.pl.d!==k)S.pl={d:k,u:0,x:0,w:0,o:0};return S.pl}
 const plCap=()=>(S.plm+pl().x)*60,plLeft=()=>plCap()-pl().u,plOver=()=>!!S.plm&&plLeft()<=0,plMin=()=>Math.max(1,Math.ceil(plLeft()/60));
-const plStudy=()=>isSch(new Date())&&!ensureDaily().rewarded;
-const plGate=()=>!S.plm?'':plOver()?'over':plStudy()?'study':'';
+const plDone=()=>{const t=dState();return t.d.rewarded||(t.card&&t.write&&t.review)};
+const plStudy=()=>(S.sf==='all'||(S.sf==='days'&&isSch(new Date())))&&!pl().o&&!plDone();
+const plGate=()=>plStudy()?'study':plOver()?'over':'';
 function plStop(){const g=plGate();if(!g)return false;plSheet(g);return true}
 /* 졸린 캐릭터: 가게에는 없는 수면 안대를 그릴 때만 씌움 */
 const PLMASK=['zmask','face','',0,`<path d="M-31 -5 H31" stroke="${KK}" stroke-width="5" stroke-linecap="round"/><path d="M-25 -9 Q0 -15 25 -9 Q29 7 13 11 Q5 11 0 5 Q-5 11 -13 11 Q-29 7 -25 -9Z" fill="#8f7bea" ${st3}/><path d="M-18 -1 Q-12 5 -6 -1 M6 -1 Q12 5 18 -1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,{}];
 const plSleepy=()=>{ITEMS.push(PLMASK);try{return dressSvg(S.mascot,Object.assign({},S.wear,{face:'zmask'}))}finally{ITEMS.pop()}};
+/* 오늘의 공부 말고는 어느 길로도 못 들어가게 버튼에서 한 번에 막음 */
+const PLK='#resume,#goCard,#goWrite,#goQuiz,#goWord,#goCatch,#goMole,#goRoom,#goDogam,#dressBtn,#xHero,#xBar';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(PLK);if(!b||!plStudy())return;e.preventDefault();e.stopImmediatePropagation();plSheet('study')},true);
 let plHold=0,plT=performance.now(),plN=0,plYT=null;
 /* 두더지 한 판, 만나는 중인 친구, 옮기는 중인 가구, 열려 있는 창은 마칠 때까지 기다림 */
 const plBusy=()=>performance.now()<plHold||!!openOv()||(curView()==='mole'&&(MG.on||(!$('mover').hidden&&!!$('mover').querySelector('.cd'))))||(inField()&&busy)||(curView()==='room'&&!!rDrag);
@@ -2749,18 +2760,25 @@ function plEnd(){$('plYawn').classList.remove('on');save();goHome();plSheet('ove
 function plSheet(g){const over=g==='over',m=(over?plSleepy():dressSvg(S.mascot)).replace('<svg ','<svg x="142" y="44" width="116" height="137" '),z=[[262,74,26],[284,50,34],[312,24,44]];
   $('plPic').className='plNight'+(over?'':' day');
   $('plPic').innerHTML=`<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${over?`<g fill="#fff">${[[40,30,3],[92,64,2],[120,22,2.5],[352,92,3],[372,40,2],[24,96,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><g transform="translate(48 34) scale(1.7)">${PLMOON.replace(/<\/?svg[^>]*>/g,'')}</g>`:`<g transform="translate(46 22) scale(1.7)">${PLSUN.replace(/<\/?svg[^>]*>/g,'')}</g>`}<path d="M0 158 Q200 132 400 158 V190 H0Z" fill="${over?'#2f8a48':'#7ed957'}"/>${m}${over?`<g font-family="Jua" fill="#fff">${z.map(([x,y,s])=>`<text class="plZ" x="${x}" y="${y}" font-size="${s}">z</text>`).join('')}</g>`:`<g transform="translate(270 70)"><rect width="84" height="62" rx="8" fill="#fff" stroke="#3b2a20" stroke-width="4"/><path d="M42 4 V58" stroke="#3b2a20" stroke-width="3"/><text x="21" y="42" font-size="26" text-anchor="middle" font-family="'Noto Serif KR',serif" font-weight="700" fill="#e0384a">學</text><path d="M52 20 H74 M52 32 H74 M52 44 H68" stroke="#b9a68f" stroke-width="4" stroke-linecap="round"/></g>`}</svg>`;
-  $('plT').textContent=over?'오늘 놀이는 여기까지!':'공부 먼저 하고 놀아요!';$('plM').textContent=over?`${mName()}도 졸려요. 푹 쉬고 내일 또 놀아요!`:`오늘의 공부를 마치면 놀이 시간 ${S.plm+pl().x}분이 열려요.`;
-  $('plNo').hidden=over;$('plOk').textContent=over?`잘 자, ${mName()}!`:'공부하러 가기';$('plOk').dataset.g=g;$('plOv').querySelector('.acts').style.gridTemplateColumns=over?'1fr':'';$('plOv').hidden=false;say(over?`오늘 놀이는 여기까지! ${mName()}도 졸려요. 내일 또 놀아요`:'오늘의 공부를 먼저 하고 놀아요')}
+  $('plT').textContent=over?'오늘 놀이는 여기까지!':'오늘의 공부 먼저 해요!';$('plM').textContent=over?`${mName()}도 졸려요. 푹 쉬고 내일 또 놀아요!`:`오늘의 공부를 마치면 모두 열려요!${S.plm?` 놀이 시간은 ${S.plm+pl().x}분이에요.`:''}`;
+  $('plNo').hidden=over;$('plOk').textContent=over?`잘 자, ${mName()}!`:'공부하러 가기';$('plOk').dataset.g=g;$('plOv').querySelector('.acts').style.gridTemplateColumns=over?'1fr':'';$('plOv').hidden=false;say(over?`오늘 놀이는 여기까지! ${mName()}도 졸려요. 내일 또 놀아요`:'오늘의 공부를 먼저 해요. 마치면 모두 열려요')}
 $('plNo').addEventListener('click',()=>{$('plOv').hidden=true});
 $('plOk').addEventListener('click',()=>{$('plOv').hidden=true;if($('plOk').dataset.g==='over'){flushGift();return}goHome();const t=document.querySelector('#today .task.next');if(t)t.click()});
 /* 홈: 남은 시간 한 줄과 잠긴 놀이 표시 */
-function renderPl(){const g=plGate(),on=!!S.plm;$('plLine').hidden=!on;if(on)$('plLine').innerHTML=g==='over'?`${PLMOON}<span>오늘 놀이는 끝! 내일 또 만나요</span>`:g==='study'?`${PLSUN}<span>오늘의 공부를 마치면 놀이 시간 ${S.plm+pl().x}분이 열려요</span>`:`${PLSUN}<span>놀이 시간이 ${plMin()}분 남았어요</span>`;
-  ['goCatch','goMole','goRoom'].forEach(i=>{if(g)$(i).dataset.lk=g==='over'?'내일 또 놀아요':'공부하면 열려요';else delete $(i).dataset.lk});plBarUp();renderPlSet()}
+function renderPl(){const g=plGate(),st=g==='study',n=S.plm+pl().x;$('plLine').hidden=!S.plm&&!st;
+  $('plLine').innerHTML=st?`${PLSUN}<span>오늘의 공부를 마치면 모두 열려요!${S.plm?` 놀이 시간은 ${n}분이에요`:''}</span>`:g==='over'?`${PLMOON}<span>오늘 놀이는 끝! 공부는 더 해도 돼요</span>`:`${PLSUN}<span>놀이 시간이 ${plMin()}분 남았어요</span>`;
+  ['goCatch','goMole','goRoom','goCard','goWrite','goQuiz','goWord','goDogam'].forEach((id,i)=>{if(st)$(id).dataset.lk='🔒';else if(g&&i<3)$(id).dataset.lk='내일 또 놀아요';else delete $(id).dataset.lk});
+  ['dressBtn','xHero','xBar'].forEach(id=>$(id).classList.toggle('plk',st));if(st)$('resume').hidden=true;
+  if(st&&xmOn()){const a=$('xHero').querySelector('span'),b=$('xBar').querySelector('small'),c=$('xBar').querySelector('em');if(a)a.textContent='공부하면 열려요';if(b)b.textContent='오늘의 공부를 마치면 트리를 꾸밀 수 있어요';if(c)c.textContent='🔒';[$('xBar'),$('xHero')].forEach(x=>{const v=x.querySelector('svg');if(v)v.classList.remove('xwig')})}
+  plBarUp();renderPlSet()}
 /* 부모님 메뉴 */
-function renderPlSet(){const p=pl();$('plSeg').innerHTML=[[5,'5분'],[10,'10분'],[15,'15분'],[0,'제한 없음']].map(([v,l])=>`<button class="${S.plm===v?'on':''}" data-v="${v}">${l}</button>`).join('');$('ncSeg').innerHTML=[[1,'오늘의 공부에서만'],[0,'언제나']].map(([v,l])=>`<button class="${(S.ncap!==false)===!!v?'on':''}" data-v="${v}">${l}</button>`).join('');
+function renderPlSet(){const p=pl(),lk=plStudy();$('sfSeg').innerHTML=[['days','공부 요일에만'],['all','매일'],['off','끄기']].map(([v,l])=>`<button class="${S.sf===v?'on':''}" data-v="${v}">${l}</button>`).join('');
+  $('sfSt').hidden=!(lk||(p.o&&!plDone()));$('sfUse').textContent=lk?'지금 잠겨 있어요':'오늘은 부모님이 열어 줬어요';$('sfOpen').textContent=lk?'오늘은 그냥 열기':'다시 잠그기';$('plSeg').innerHTML=[[5,'5분'],[10,'10분'],[15,'15분'],[0,'제한 없음']].map(([v,l])=>`<button class="${S.plm===v?'on':''}" data-v="${v}">${l}</button>`).join('');$('ncSeg').innerHTML=[[1,'오늘의 공부에서만'],[0,'언제나']].map(([v,l])=>`<button class="${(S.ncap!==false)===!!v?'on':''}" data-v="${v}">${l}</button>`).join('');
   $('plSt').hidden=!S.plm;$('plUse').textContent=`오늘 ${Math.floor(Math.min(p.u,plCap())/60)}분 놀았어요 (모두 ${S.plm+p.x}분)`;$('plMore').disabled=p.x>=30}
 const plRe=()=>{pl().w=plLeft()<=120?pl().w:0;save();renderPl()};
 $('plSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.plm=+b.dataset.v;plRe()});
+$('sfSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sf=b.dataset.v;save();renderHome()});
+$('sfOpen').addEventListener('click',()=>{const p=pl();p.o=p.o?0:1;save();renderHome();toast(p.o?'오늘은 공부를 안 해도 모두 열려요':'다시 잠갔어요')});
 $('ncSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ncap=b.dataset.v==='1';save();renderPlSet()});
 $('plMore').addEventListener('click',()=>{const p=pl();p.u=Math.min(p.u,plCap());p.x+=5;plRe();toast('오늘만 놀이 시간을 5분 더 줬어요')});
 /* 새 한자는 오늘의 공부에서만 쓰기: 이미 써 본 글자와 합격한 급수는 언제나 열려 있음 */
@@ -2768,6 +2786,7 @@ const wLock=c=>S.ncap!==false&&!W_LIST&&!S.write[c]&&!gKnown(info(c));
 /* 놀이 중에 나갈 때만 저장 (다른 창의 새 기록을 옛 기록으로 덮지 않도록) */
 const plSave=()=>{if(S.plm&&PLV.includes(curView()))save()};
 setInterval(plTick,1000);document.addEventListener('visibilitychange',()=>{plT=performance.now();if(document.hidden)plSave()});addEventListener('pagehide',plSave);
+setTimeout(()=>{if(curView()==='home'&&!openOv())checkDaily()},500);
 
 /* ---------- 크리스마스 이벤트: 12월 24~31일, 하루에 장식 5개 → 선물 1개, 모두 3번 ---------- */
 ITEMS.push(
@@ -2858,7 +2877,7 @@ function cleanState(o){if(!o||typeof o!=='object')return null;const D=/^\d{4}-\d
     hist:ar(o.hist).filter(x=>D.test(x)),streak:{count:num(ob(o.streak).count,0),last:D.test(ob(o.streak).last)?o.streak.last:null},stGot:num(o.stGot,0),stGift:mp(o.stGift,k=>/^\d{1,2}$/.test(k)&&+k<STG.length,()=>1),moleBest:mp(o.moleBest,k=>/^\d{1,2}$/.test(k)&&+k<STG.length,v=>num(v,0,999)),
     pass:mp(o.pass,k=>!!gBy(k),v=>({best:!!ob(v).best,d:dt(ob(v).d)})),passPaid:mp(o.passPaid,k=>!!gBy(k),()=>1),cps:ar(o.cps).slice(0,6).map(c=>({n:txt(ob(c).n,24),p:num(ob(c).p,20,300)||20})),cpm:ar(o.cpm).slice(0,60).map(c=>({n:txt(ob(c).n,24),k:num(ob(c).k,0,9),d:dt(ob(c).d)})),cpu:ar(o.cpu).slice(0,20).map(c=>({n:txt(ob(c).n,24),d:dt(ob(c).d)})),
     room:{wall:isI(ob(o.room).wall)&&item(o.room.wall)[1]==='wall'?o.room.wall:'wp0',put:ar(ob(o.room).put).filter(q=>q&&isI(q.i)&&item(q.i)[1]==='room').map(q=>({i:q.i,x:frac(q.x,.5),y:frac(q.y,.8)})),m:{x:frac(ob(ob(o.room).m).x,.5),y:frac(ob(ob(o.room).m).y,.9)}},
-    xm:ob(o.xm).y?{y:num(o.xm.y,0,9999),n:num(o.xm.n,0,3),k:num(o.xm.k,0,o.xm.w?5:4),d:D.test(o.xm.d)?o.xm.d:null,w:o.xm.w&&num(o.xm.n,0,3)<3?1:0,c:ar(o.xm.c).slice(0,15).map(v=>num(v,0,4))}:null,plm:[0,5,10,15].includes(o.plm)?o.plm:10,ncap:o.ncap!==false,pl:D.test(ob(o.pl).d)?{d:o.pl.d,u:num(o.pl.u,0,9999),x:num(o.pl.x,0,30),w:o.pl.w?1:0}:null,nums:o.nums!==false,mute:!!o.mute,rate:o.rate==='slow'?'slow':'mid',dgGrade:gBy(o.dgGrade)?o.dgGrade:'8'};
+    xm:ob(o.xm).y?{y:num(o.xm.y,0,9999),n:num(o.xm.n,0,3),k:num(o.xm.k,0,o.xm.w?5:4),d:D.test(o.xm.d)?o.xm.d:null,w:o.xm.w&&num(o.xm.n,0,3)<3?1:0,c:ar(o.xm.c).slice(0,15).map(v=>num(v,0,4))}:null,plm:[0,5,10,15].includes(o.plm)?o.plm:10,ncap:o.ncap!==false,pl:D.test(ob(o.pl).d)?{d:o.pl.d,u:num(o.pl.u,0,9999),x:num(o.pl.x,0,30),w:o.pl.w?1:0,o:o.pl.o?1:0}:null,sf:['days','all','off'].includes(o.sf)?o.sf:'days',nums:o.nums!==false,mute:!!o.mute,rate:o.rate==='slow'?'slow':'mid',dgGrade:gBy(o.dgGrade)?o.dgGrade:'8'};
   Object.keys(n.wear).forEach(k=>{if(!isI(n.wear[k])||item(n.wear[k])[1]!==k)delete n.wear[k]});if(!n.wear.bg)n.wear.bg='sky';if(!n.cps.length)delete n.cps;
   if(typeof o.voice==='string')n.voice=o.voice.slice(0,120);if(/^#[0-9a-f]{6}$/i.test(o.pen))n.pen=o.pen;if(D.test(o.bk))n.bk=o.bk;return n}
 let bkNew=null;
